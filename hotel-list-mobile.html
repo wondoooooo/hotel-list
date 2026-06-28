@@ -1,0 +1,3458 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Voyager 酒店列表</title>
+    <style>
+      @font-face {
+        font-family: "Voyager Poppins";
+        src: url("assets/fonts/Poppins-Regular.ttf.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Voyager Poppins";
+        src: url("assets/fonts/Poppins-Medium.ttf.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+      }
+
+      :root {
+        --color-branding-primary-1: #e3e8fc;
+        --color-branding-primary-2: #d2dafd;
+        --color-branding-primary-3: #c3cdfd;
+        --color-branding-primary-4: #afbcfd;
+        --color-branding-primary-5: #8490fd;
+        --color-branding-primary-6: #534fff;
+        --color-brand-primary-default: var(--color-branding-primary-6);
+        --color-branding-secondary: #61ffff;
+        --color-branding-tertiary: #d6ff8b;
+        --color-text-black: #000000;
+        --color-text-primary: #1a1b2b;
+        --color-text-secondary: #666774;
+        --color-text-tertiary: #a6a7b2;
+        --color-text-quaternary: #ccCDD3;
+        --color-bg-layout: #eff2ff;
+        --color-bg-container: #ffffff;
+        --color-skeleton-default: #e3e8fc;
+        --color-skeleton-on-white: #eff2ff;
+        --color-white-100: #ffffff;
+        --color-field-primary: #f8f7ff;
+        --color-state-red: #ff3366;
+        --color-state-red-bg: #ffebf0;
+        --color-state-yellow: #ff8f1f;
+        --color-state-yellow-bg: #fff4e9;
+        --color-state-green: #00b277;
+        --color-state-green-bg: #e5f7f1;
+        --color-state-blue: #165dff;
+        --color-state-blue-bg: #e8efff;
+        --color-state-grey: #808191;
+        --color-state-grey-bg: #f0f0f2;
+        --color-border-primary: #dbe3ee;
+        --color-border-secondary: #efefef;
+        --agent-border-primary: #534fff;
+        --color-overlay-image: rgba(0, 0, 0, 0.6);
+        --spacing-2xs: 4px;
+        --spacing-0: 0;
+        --spacing-xs: 8px;
+        --spacing-s: 12px;
+        --spacing-base: 16px;
+        --spacing-m: 20px;
+        --spacing-l: 24px;
+        --spacing-xl: 32px;
+        --spacing-2xl: 40px;
+        --spacing-3xl: 48px;
+        --spacing-4xl: 64px;
+        --radius-2xs: 8px;
+        --radius-0: 0;
+        --radius-xs: 12px;
+        --radius-s: 16px;
+        --radius-m: 20px;
+        --radius-l: 24px;
+        --radius-xl: 32px;
+        --radius-full: 9999px;
+        --shadow-1: 0 2px 8px rgba(26, 27, 43, 0.08);
+        --shadow-2: 0 8px 24px rgba(26, 27, 43, 0.12);
+        --shadow-3: 0 -12px 32px rgba(26, 27, 43, 0.14);
+        --shadow-branding: 0 8px 20px rgba(83, 79, 255, 0.24);
+        --gradation-benefit: linear-gradient(90deg, rgba(58, 53, 255, 0.15) 0%, rgba(252, 79, 255, 0.12) 40%, rgba(79, 220, 255, 0.1) 100%);
+        --gradation-benefit-icon: linear-gradient(180deg, #d35aff 0%, #5a51ff 74%);
+        --color-benefit-label-text: #2b2997;
+        --color-promo-orange-text: #ff681f;
+        --hotel-card-padding-top: 0px;
+        --hotel-card-media-content-gap: 12px;
+        --hotel-card-asymmetric-radius: 2px;
+        --hotel-gap-name-star: 4px;
+        --hotel-gap-star-review: 8px;
+        --hotel-gap-content-row: 4px;
+        --hotel-gap-bottom-block: 4px;
+        --hotel-card-padding-bottom: 20px;
+        --hotel-label-radius: var(--spacing-2xs);
+        --hotel-promo-tag-height: 16px;
+        --hotel-promo-tag-radius: var(--hotel-label-radius);
+        --font-rg: "Voyager Poppins", "Poppins", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-md: "Voyager Poppins", "Poppins", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-bd: "Voyager Poppins", "Poppins", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-num-rg: "Alibaba Sans 102 Ver2", "Poppins", sans-serif;
+        --font-num-md: "Alibaba Sans 102 Ver2", "Poppins", sans-serif;
+        --font-num-bd: "Alibaba Sans 102 Ver2", "Poppins", sans-serif;
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--color-border-primary);
+        color: var(--color-text-primary);
+        font-family: var(--font-rg);
+        letter-spacing: 0;
+      }
+
+      body {
+        display: grid;
+        place-items: start center;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .phone {
+        width: 375px;
+        height: 812px;
+        max-width: 100vw;
+        max-height: 100vh;
+        overflow: hidden;
+        background: var(--color-white-100);
+        border-radius: var(--radius-m);
+        position: relative;
+      }
+
+      .page {
+        height: 100%;
+        background: var(--color-white-100);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .nav-header {
+        position: relative;
+        height: 190px;
+        overflow: hidden;
+        border-bottom-left-radius: var(--radius-m);
+        border-bottom-right-radius: var(--radius-m);
+      }
+
+      .nav-header-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .nav-header-bg img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .nav-header-gradient {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 120px;
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 62.917%), linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 50%);
+      }
+
+      .nav-bar-asset {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 88px;
+        display: block;
+      }
+
+      .content {
+        position: absolute;
+        inset: 100px 0 0;
+        overflow: hidden;
+        padding: 0 var(--spacing-base) var(--spacing-l);
+        background: transparent;
+      }
+
+      .content-stack {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .search-bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 38px;
+        gap: var(--spacing-s);
+        align-items: stretch;
+        margin-bottom: var(--spacing-s);
+      }
+
+      .backfill-search,
+      .map-entry {
+        background: var(--color-white-100);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+        backdrop-filter: blur(6px);
+      }
+
+      .backfill-search {
+        height: 38px;
+        min-height: 0;
+        padding: 0 var(--spacing-base);
+        border-radius: var(--spacing-s);
+        display: flex;
+        gap: var(--spacing-xs);
+        align-items: center;
+      }
+
+      .backfill-left,
+      .backfill-right {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+      }
+
+      .backfill-left {
+        flex: 1 1 auto;
+        gap: var(--spacing-xs);
+      }
+
+      .date-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        color: var(--color-text-primary);
+        font-family: "Poppins", var(--font-rg);
+        font-size: 12px;
+        line-height: 15px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+
+      .date-divider {
+        width: 0;
+        height: 16px;
+        border-left: 1px solid var(--color-border-primary);
+      }
+
+      .backfill-destination {
+        margin: 0;
+        color: var(--color-text-primary);
+        font-family: "Poppins", var(--font-rg);
+        flex: 1 1 auto;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        min-width: 0;
+        white-space: nowrap;
+      }
+
+      .backfill-right {
+        gap: var(--spacing-xs);
+        justify-content: flex-end;
+        flex: 0 0 auto;
+      }
+
+      .backfill-right::before {
+        content: "";
+        width: 1px;
+        height: 16px;
+        background: var(--color-border-primary);
+        flex: 0 0 auto;
+      }
+
+      .people-icon {
+        width: 16px;
+        height: 16px;
+        display: block;
+        flex: 0 0 auto;
+      }
+
+      .people-count {
+        margin: 0;
+        color: var(--color-text-primary);
+        font-family: "Alibaba Sans 102 Ver2", var(--font-num-bd);
+        font-size: 14px;
+        line-height: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .map-entry {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        border-radius: var(--spacing-s);
+        display: grid;
+        place-items: center;
+        align-self: stretch;
+        justify-self: stretch;
+        overflow: hidden;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+
+      .map-icon {
+        width: 58px;
+        height: 58px;
+        display: block;
+        flex: 0 0 auto;
+        transform: translateX(1px);
+      }
+
+      .search-button,
+      .reserve {
+        border: 0;
+        border-radius: var(--radius-full);
+        background: var(--color-branding-primary-6);
+        color: var(--color-white-100);
+        font-family: var(--font-md);
+        font-weight: 600;
+      }
+
+      .filter-container {
+        width: 100%;
+        min-width: 0;
+        overflow: visible;
+        border-radius: 0;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+        margin-bottom: var(--spacing-xs);
+      }
+
+      .filter-bar {
+        display: grid;
+        grid-template-columns: repeat(var(--filter-count, 3), minmax(0, 1fr));
+        height: 20px;
+        background: transparent;
+      }
+
+      .filter-action {
+        position: relative;
+        min-width: 0;
+        border: 0;
+        height: 20px;
+        background: transparent;
+        color: var(--color-text-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-2xs);
+        font-family: var(--font-rg);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        overflow: hidden;
+      }
+
+      .filter-chevron {
+        width: 12px;
+        height: 12px;
+        display: block;
+        flex: 0 0 auto;
+      }
+
+      .filter-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: var(--radius-full);
+        background: var(--color-branding-primary-6);
+        display: none;
+        flex: 0 0 auto;
+      }
+
+      .filter-action.has-value .filter-dot {
+        display: block;
+      }
+
+      .filter-label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .filter-action:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        width: 1px;
+        height: 12px;
+        background: var(--color-border-primary);
+      }
+
+      .tag-filter {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        display: flex;
+        gap: var(--spacing-xs);
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0;
+        height: 24px;
+        cursor: grab;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+      }
+
+      .tag-filter.is-dragging {
+        cursor: grabbing;
+      }
+
+      .tag-filter::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tag-pill {
+        flex: 0 0 max-content;
+        height: 24px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-full);
+        background: var(--color-field-primary);
+        color: var(--color-text-primary);
+        padding: 0 var(--spacing-xs);
+        font-family: var(--font-rg);
+        font-size: 12px;
+        line-height: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-width: 50px;
+        white-space: nowrap;
+      }
+
+      .tag-pill.is-active {
+        border-color: var(--color-branding-primary-6);
+        background: var(--color-white-100);
+        color: var(--color-branding-primary-6);
+        font-family: var(--font-rg);
+        font-weight: 400;
+      }
+
+      .tag-pill-icon {
+        width: 12px;
+        height: 12px;
+        flex: 0 0 auto;
+      }
+
+      .filter-sheet-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        display: none;
+      }
+
+      .filter-sheet-layer.is-open {
+        display: block;
+      }
+
+      .filter-mask {
+        position: absolute;
+        inset: 0;
+        border: 0;
+        padding: 0;
+        background: rgba(0, 0, 0, 0.7);
+      }
+
+      .filter-sheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+        padding: 0 var(--spacing-base);
+        border-radius: var(--radius-m) var(--radius-m) 0 0;
+        background: var(--color-white-100);
+        box-shadow: var(--shadow-3);
+      }
+
+      .filter-sheet-header {
+        position: relative;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--spacing-base) 40px var(--spacing-xs);
+      }
+
+      .filter-sheet-title {
+        margin: 0;
+        color: var(--color-text-primary);
+        font-family: var(--font-md);
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .filter-sheet-close {
+        position: absolute;
+        right: 0;
+        top: 14px;
+        width: 24px;
+        height: 24px;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--color-text-primary);
+        display: grid;
+        place-items: center;
+      }
+
+      .filter-sheet-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-base);
+        overflow: hidden;
+      }
+
+      .filter-price {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+      }
+
+      .filter-section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-xs);
+        color: var(--color-text-primary);
+      }
+
+      .filter-section-title {
+        margin: 0;
+        font-family: var(--font-md);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .filter-section-title .muted {
+        color: var(--color-text-tertiary);
+      }
+
+      .filter-range-value {
+        margin: 0;
+        color: var(--color-text-secondary);
+        font-size: 12px;
+        line-height: 16px;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .price-slider {
+        position: relative;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        margin: 0 12px;
+        --range-min: 0%;
+        --range-max: 100%;
+        touch-action: none;
+      }
+
+      .price-slider-base,
+      .price-slider-track {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 3px;
+        border-radius: var(--radius-full);
+      }
+
+      .price-slider-base {
+        left: 0;
+        right: 0;
+        background: var(--color-bg-layout);
+      }
+
+      .price-slider-track {
+        left: var(--range-min);
+        right: calc(100% - var(--range-max));
+        background: var(--color-branding-primary-6);
+      }
+
+      .price-slider-thumb {
+        position: absolute;
+        top: 50%;
+        width: 24px;
+        height: 24px;
+        margin: 0;
+        padding: 0;
+        border-radius: var(--radius-full);
+        border: 1px solid var(--color-border-secondary);
+        background: var(--color-white-100);
+        box-shadow: 0 2px 8px rgba(26, 27, 43, 0.12);
+        transform: translate(-50%, -50%);
+        cursor: grab;
+        touch-action: none;
+      }
+
+      .price-slider-thumb:active {
+        cursor: grabbing;
+      }
+
+      .price-slider-thumb:focus-visible {
+        outline: 2px solid var(--color-branding-primary-6);
+        outline-offset: 2px;
+      }
+
+      .price-slider-thumb::before,
+      .price-slider-thumb::after {
+        content: "";
+        position: absolute;
+        top: 8px;
+        width: 1px;
+        height: 8px;
+        background: var(--color-border-primary);
+      }
+
+      .price-slider-thumb::before {
+        left: 9px;
+      }
+
+      .price-slider-thumb::after {
+        right: 9px;
+      }
+
+      .price-slider-thumb.min {
+        left: var(--range-min);
+      }
+
+      .price-slider-thumb.max {
+        left: var(--range-max);
+      }
+
+      .grade-selector {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-s);
+      }
+
+      .grade-options {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-xs);
+      }
+
+      .grade-option {
+        min-height: 40px;
+        border: 0;
+        border-radius: var(--radius-xs);
+        background: var(--color-bg-layout);
+        color: var(--color-text-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-2xs);
+        padding: 0 var(--spacing-s);
+        font-family: var(--font-num-md);
+        font-size: 13px;
+        line-height: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .grade-option.is-selected {
+        color: var(--color-branding-primary-6);
+        background: var(--color-branding-primary-1);
+        box-shadow: inset 0 0 0 1px var(--color-branding-primary-6);
+      }
+
+      .grade-star {
+        width: 12px;
+        height: 12px;
+        color: var(--color-text-primary);
+      }
+
+      .grade-option.is-selected .grade-star {
+        color: var(--color-branding-primary-6);
+      }
+
+      .advanced-filter-sheet {
+        max-height: calc(100% - 64px);
+      }
+
+      .area-sheet {
+        max-height: calc(100% - 64px);
+      }
+
+      .area-sheet-body {
+        display: grid;
+        flex: 1 1 auto;
+        grid-template-columns: 112px minmax(0, 1fr);
+        column-gap: 24px;
+        row-gap: 0;
+        min-height: 520px;
+        overflow: hidden;
+        align-items: stretch;
+      }
+
+      .area-category-nav {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+        gap: 0;
+        background: #f7f8ff;
+      }
+
+      .area-category-button {
+        position: relative;
+        min-height: 52px;
+        border: 0;
+        border-bottom: 1px solid rgba(26, 27, 43, 0.04);
+        padding: 12px 16px;
+        background: transparent;
+        color: var(--color-text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        font-family: var(--font-rg);
+        font-size: 14px;
+        line-height: 18px;
+        font-weight: 400;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: normal;
+        word-break: normal;
+        hyphens: manual;
+      }
+
+      .area-category-button.is-active {
+        background: var(--color-white-100);
+        color: var(--color-branding-primary-6);
+      }
+
+      .area-category-dot {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        width: 6px;
+        height: 6px;
+        border-radius: var(--radius-full);
+        background: var(--color-branding-primary-6);
+        transform: translateY(-50%);
+        opacity: 0;
+      }
+
+      .area-category-button.has-selection .area-category-dot {
+        opacity: 1;
+      }
+
+      .area-panels {
+        min-width: 0;
+        min-height: 100%;
+        background: var(--color-white-100);
+        padding-right: 0;
+      }
+
+      .area-panel {
+        min-width: 0;
+        height: 100%;
+      }
+
+      .area-option-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .area-option-row {
+        min-height: 56px;
+        border: 0;
+        border-bottom: 1px solid var(--color-border-secondary);
+        padding: 10px 0 10px 16px;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+      }
+
+      .area-option-copy {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .area-option-title {
+        color: var(--color-text-primary);
+        font-family: var(--font-rg);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .area-option-meta {
+        color: var(--color-text-tertiary);
+        font-family: var(--font-rg);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+      }
+
+      .area-option-value {
+        color: var(--color-branding-primary-6);
+      }
+
+      .advanced-filter-body {
+        gap: 24px;
+        max-height: 512px;
+        overflow-y: auto;
+        padding-bottom: var(--spacing-xs);
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .advanced-filter-body::-webkit-scrollbar {
+        width: 0;
+        height: 0;
+      }
+
+      .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+      }
+
+      #recentFilterGroup[hidden] {
+        display: none;
+      }
+
+      .filter-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .filter-check-row {
+        min-height: 44px;
+        border: 0;
+        border-bottom: 1px solid var(--color-border-secondary);
+        padding: 8px 0;
+        background: transparent;
+        color: var(--color-text-primary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-base);
+        font-family: var(--font-rg);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        text-align: left;
+      }
+
+      .filter-check-label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .filter-check-control {
+        position: relative;
+        width: 22px;
+        height: 22px;
+        border: 1px solid var(--color-border-primary);
+        border-radius: var(--radius-full);
+        background: var(--color-white-100);
+        flex: 0 0 auto;
+      }
+
+      .filter-check-row.is-selected .filter-check-control {
+        border-color: var(--color-branding-primary-6);
+        background: var(--color-branding-primary-6);
+      }
+
+      .filter-check-row.is-selected {
+        background: transparent;
+        color: var(--color-text-primary);
+      }
+
+      .filter-check-row.is-selected .filter-check-control::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 22px;
+        height: 22px;
+        transform: translate(-50%, -50%);
+        background-image: url("assets/check-button.svg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+      }
+
+      .filter-show-more {
+        height: 32px;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--color-branding-primary-6);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-2xs);
+        font-family: var(--font-md);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+      }
+
+      .filter-show-more svg {
+        width: 12px;
+        height: 12px;
+        transition: transform 160ms ease;
+      }
+
+      .filter-show-more.is-expanded svg {
+        transform: rotate(180deg);
+      }
+
+      .filter-subgroup {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2xs);
+      }
+
+      .filter-subgroup + .filter-subgroup {
+        margin-top: var(--spacing-s);
+      }
+
+      .filter-subgroup-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-base);
+      }
+
+      .filter-subgroup-title {
+        color: var(--color-text-primary);
+        font-family: var(--font-md);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+      }
+
+      .filter-subgroup-header .filter-show-more {
+        height: 20px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+      }
+
+      .filter-subgroup-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .filter-panel[hidden] {
+        display: none;
+      }
+
+      .filter-chip-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-xs);
+      }
+
+      .filter-chip-option {
+        min-height: 36px;
+        min-width: 109px;
+        border: 0;
+        border-radius: var(--radius-xs);
+        background: var(--color-field-active);
+        color: var(--color-text-primary);
+        padding: 6px var(--spacing-s);
+        font-family: var(--font-rg);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+        text-align: center;
+      }
+
+      .filter-chip-option.is-selected {
+        color: var(--color-branding-primary-6);
+        background: var(--color-branding-primary-1);
+        box-shadow: inset 0 0 0 1px var(--color-branding-primary-6);
+      }
+
+      .filter-sheet-footer {
+        margin: var(--spacing-xs) calc(var(--spacing-base) * -1) 0;
+        padding: var(--spacing-base) var(--spacing-base) 34px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(22.5px);
+        box-shadow: 0 -2px 10px rgba(26, 27, 43, 0.08);
+      }
+
+      .filter-actions {
+        display: flex;
+        gap: var(--spacing-base);
+      }
+
+      .filter-sheet-button {
+        height: 48px;
+        border-radius: var(--radius-full);
+        padding: 0 var(--spacing-base);
+        font-family: var(--font-md);
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .filter-sheet-button.secondary {
+        flex: 1 1 0;
+        border: 1px solid var(--color-border-primary);
+        background: var(--color-white-100);
+        color: var(--color-text-primary);
+      }
+
+      .filter-sheet-button.primary {
+        flex: 2.35 1 0;
+        border: 0;
+        background: var(--color-branding-primary-6);
+        color: var(--color-white-100);
+        box-shadow: none;
+      }
+
+      .filter-sheet-button:disabled {
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      .filter-sheet-button.secondary:disabled {
+        border-color: var(--color-border-primary);
+        background: var(--color-white-100);
+        color: var(--color-text-tertiary);
+        opacity: 1;
+      }
+
+      .filter-sheet-button.primary:disabled {
+        background: var(--color-border-primary);
+        color: var(--color-white-100);
+        opacity: 1;
+      }
+
+      .filter-home-indicator {
+        position: absolute;
+        left: 50%;
+        bottom: 8px;
+        width: 134px;
+        height: 5px;
+        border-radius: var(--radius-full);
+        background: var(--color-text-primary);
+        transform: translateX(-50%);
+      }
+
+      .sort-sheet-panel {
+        gap: 0;
+        padding: 0;
+      }
+
+      .sort-sheet-panel .filter-sheet-header {
+        min-height: 56px;
+        padding: var(--spacing-base) 40px var(--spacing-s);
+      }
+
+      .sort-sheet-panel .filter-sheet-close {
+        right: var(--spacing-base);
+      }
+
+      .sort-options {
+        display: flex;
+        flex-direction: column;
+        padding: 0 var(--spacing-base) 34px;
+      }
+
+      .sort-option {
+        min-width: 0;
+        height: 44px;
+        border: 0;
+        border-bottom: 1px solid var(--color-border-secondary);
+        padding: 0;
+        background: transparent;
+        color: var(--color-text-primary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-base);
+        font-family: var(--font-rg);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        text-align: left;
+      }
+
+      .sort-option.is-selected {
+        color: var(--color-branding-primary-6);
+      }
+
+      .sort-option-label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .sort-check {
+        width: 20px;
+        height: 20px;
+        display: none;
+        flex: 0 0 auto;
+        color: var(--color-branding-primary-6);
+      }
+
+      .sort-option.is-selected .sort-check {
+        display: block;
+      }
+
+      .card-list {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        margin-top: 0;
+        border-radius: var(--radius-0);
+        background: var(--color-white-100);
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .card-list::-webkit-scrollbar {
+        width: 0;
+        height: 0;
+      }
+
+      @keyframes skeleton-shimmer {
+        0% {
+          transform: translateX(-120%);
+        }
+
+        100% {
+          transform: translateX(120%);
+        }
+      }
+
+      .list-skeleton {
+        display: none;
+        background: var(--color-white-100);
+      }
+
+      .card-list.is-refreshing .hotel-card,
+      .card-list.is-refreshing .infinite-scroll-end {
+        display: none;
+      }
+
+      .card-list.is-refreshing .list-skeleton {
+        display: block;
+      }
+
+      .skeleton-hotel-card {
+        display: grid;
+        grid-template-columns: 125px minmax(0, 1fr);
+        gap: var(--hotel-card-media-content-gap);
+        padding: var(--hotel-card-padding-top) 0 var(--hotel-card-padding-bottom);
+        background: var(--color-white-100);
+      }
+
+      .skeleton-piece {
+        position: relative;
+        overflow: hidden;
+        background: var(--color-skeleton-on-white);
+      }
+
+      .skeleton-piece::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-120%);
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.72) 48%, transparent 100%);
+        animation: skeleton-shimmer 1.4s ease-in-out infinite;
+      }
+
+      .skeleton-media {
+        width: 125px;
+        min-height: 150px;
+        align-self: stretch;
+        border-radius: var(--radius-2xs);
+        background: var(--color-skeleton-default);
+      }
+
+      .skeleton-info {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--hotel-gap-content-row);
+      }
+
+      .skeleton-title {
+        height: 20px;
+        border-radius: var(--radius-full);
+      }
+
+      .skeleton-title.short {
+        width: 76%;
+      }
+
+      .skeleton-title.long {
+        width: 100%;
+      }
+
+      .skeleton-stars {
+        width: 70px;
+        height: 12px;
+        border-radius: var(--radius-full);
+        margin-top: var(--hotel-gap-name-star);
+      }
+
+      .skeleton-review {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-2xs);
+        margin-top: calc(var(--hotel-gap-star-review) - var(--hotel-gap-content-row));
+      }
+
+      .skeleton-rating {
+        width: 42px;
+        height: 16px;
+        border-radius: 6px 0 6px 0;
+      }
+
+      .skeleton-review-copy {
+        width: 112px;
+        height: 16px;
+        border-radius: var(--radius-full);
+      }
+
+      .skeleton-line {
+        height: 15px;
+        border-radius: var(--radius-full);
+      }
+
+      .skeleton-distance {
+        width: 88%;
+      }
+
+      .skeleton-benefit {
+        width: 118px;
+        height: 18px;
+        border-radius: var(--hotel-label-radius);
+      }
+
+      .skeleton-logo {
+        width: 50px;
+        height: 16px;
+        border-radius: var(--radius-full);
+      }
+
+      .skeleton-bottom {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--hotel-gap-bottom-block);
+      }
+
+      .skeleton-scarcity {
+        width: 58px;
+        height: 15px;
+        border-radius: var(--radius-full);
+      }
+
+      .skeleton-promo-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: var(--spacing-2xs);
+      }
+
+      .skeleton-promo {
+        width: 94px;
+        height: var(--hotel-promo-tag-height);
+        border-radius: var(--hotel-promo-tag-radius);
+      }
+
+      .skeleton-promo.small {
+        width: 42px;
+      }
+
+      .skeleton-price {
+        width: 128px;
+        height: 24px;
+        border-radius: var(--radius-full);
+      }
+
+      .skeleton-note {
+        width: 118px;
+        height: 15px;
+        border-radius: var(--radius-full);
+      }
+
+      .skeleton-divider {
+        grid-column: 1 / -1;
+        height: 1px;
+        background: var(--color-border-primary);
+      }
+
+      .infinite-scroll-end {
+        width: 100%;
+        min-height: 44px;
+        padding: var(--spacing-s) var(--spacing-m);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--color-white-100);
+      }
+
+      .infinite-scroll-text {
+        margin: 0;
+        flex: 1 1 auto;
+        min-width: 0;
+        color: var(--color-text-tertiary);
+        font-family: var(--font-rg);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        text-align: center;
+      }
+
+      .hotel-card {
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+        display: grid;
+        grid-template-columns: 125px minmax(0, 1fr);
+        gap: var(--hotel-card-media-content-gap);
+        padding: var(--hotel-card-padding-top) 0 var(--hotel-card-padding-bottom);
+        background: var(--color-white-100);
+      }
+
+      .hotel-card:hover .hotel-name {
+        color: var(--color-branding-primary-6);
+      }
+
+      .hotel-card:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 2px var(--color-branding-primary-6);
+      }
+
+      .hotel-media {
+        width: 125px;
+        min-height: 150px;
+        align-self: stretch;
+        border-radius: var(--radius-2xs);
+        overflow: hidden;
+        background: var(--color-branding-primary-1);
+        position: relative;
+      }
+
+      .hotel-media img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .hotel-info {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--hotel-gap-content-row);
+      }
+
+      .merchant-block {
+        display: flex;
+        flex-direction: column;
+        gap: var(--hotel-gap-name-star);
+        margin-bottom: calc(var(--hotel-gap-star-review) - var(--hotel-gap-content-row));
+      }
+
+      .merchant-headline {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--hotel-gap-name-star);
+        min-width: 0;
+      }
+
+      .hotel-name {
+        margin: 0;
+        color: var(--color-text-primary);
+        font-family: var(--font-md);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        min-width: 0;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+      }
+
+      .star-row {
+        display: flex;
+        gap: 2px;
+        height: 12px;
+        align-items: center;
+        flex: 0 0 auto;
+        margin-top: 0;
+      }
+
+      .star-icon {
+        width: 12px;
+        height: 12px;
+        display: block;
+        color: #534fff;
+        flex: 0 0 auto;
+      }
+
+      .review-row {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-2xs);
+        min-width: 0;
+      }
+
+      .rating-label {
+        position: relative;
+        width: 42px;
+        height: 16px;
+        flex: 0 0 auto;
+        display: block;
+      }
+
+      .rating-label-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .rating-label-text {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        color: var(--color-text-primary);
+        font-family: var(--font-num-bd);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .rating-label-unit {
+        font-family: var(--font-rg);
+        font-size: 11px;
+        line-height: 16px;
+        font-weight: 500;
+      }
+
+      .review-copy {
+        color: var(--color-text-primary);
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .review-copy {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-2xs);
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .review-divider {
+        width: 1px;
+        height: 9px;
+        flex: 0 0 auto;
+        background: var(--color-border-primary);
+      }
+
+      .distance {
+        margin: 0;
+        color: var(--color-text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        font-size: 11px;
+        line-height: 15px;
+        min-width: 0;
+      }
+
+      .distance span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .benefit-label {
+        width: fit-content;
+        max-width: 100%;
+        height: 18px;
+        flex: 0 0 auto;
+        align-self: flex-start;
+        border: 1px solid var(--color-branding-primary-5);
+        border-radius: var(--hotel-label-radius);
+        background: var(--gradation-benefit);
+        color: var(--color-benefit-label-text);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-2xs);
+        padding-right: var(--spacing-xs);
+        font-family: var(--font-rg);
+        font-style: italic;
+        font-size: 11px;
+        line-height: 13px;
+        white-space: nowrap;
+      }
+
+      .benefit-icon {
+        flex: 0 0 auto;
+        width: 18px;
+        height: 18px;
+        border-radius: var(--hotel-label-radius);
+        background: var(--gradation-benefit-icon);
+        color: var(--color-white-100);
+        display: grid;
+        place-items: center;
+      }
+
+      .benefit-text {
+        min-width: max-content;
+        overflow: visible;
+        text-overflow: clip;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: var(--spacing-2xs);
+        overflow: hidden;
+      }
+
+      .tag {
+        flex: 0 1 auto;
+        max-width: 96px;
+        height: 18px;
+        border-radius: var(--hotel-label-radius);
+        background: #eeedff;
+        color: var(--color-branding-primary-6);
+        padding: 0 var(--spacing-xs);
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 18px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .merchant-logo {
+        width: 50px;
+        height: 16px;
+        display: block;
+        object-fit: contain;
+        object-position: left center;
+      }
+
+      .bottom-block {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--hotel-gap-bottom-block);
+      }
+
+      .scarcity {
+        color: var(--color-state-red);
+        font-size: 11px;
+        line-height: 15px;
+        white-space: nowrap;
+      }
+
+      .promo-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: var(--spacing-2xs);
+        max-width: 100%;
+      }
+
+      .promo-tag {
+        height: var(--hotel-promo-tag-height);
+        border-radius: var(--hotel-promo-tag-radius);
+        background: var(--color-state-yellow-bg);
+        color: var(--color-promo-orange-text);
+        padding: 0 var(--spacing-xs);
+        font-size: 10px;
+        font-weight: 400;
+        line-height: var(--hotel-promo-tag-height);
+        white-space: nowrap;
+      }
+
+      .promo-tag.strong {
+        background: var(--color-state-yellow);
+        color: var(--color-white-100);
+      }
+
+      .price-row {
+        display: flex;
+        align-items: flex-end;
+        gap: var(--spacing-2xs);
+        justify-content: flex-end;
+        width: 100%;
+      }
+
+      .list-price {
+        color: var(--color-text-secondary);
+        font-size: 11px;
+        line-height: 15px;
+        text-decoration: line-through;
+        white-space: nowrap;
+      }
+
+      .price {
+        color: var(--color-text-primary);
+        display: inline-flex;
+        align-items: flex-end;
+        gap: var(--spacing-2xs);
+      }
+
+      .currency {
+        font-family: var(--font-rg);
+        font-size: 11px;
+        line-height: 15px;
+        font-weight: 500;
+      }
+
+      .amount {
+        font-family: var(--font-num-bd);
+        font-size: 24px;
+        line-height: 24px;
+        font-weight: 600;
+      }
+
+      .price-note {
+        margin: 0;
+        color: var(--color-text-tertiary);
+        font-size: 11px;
+        line-height: 15px;
+        text-align: right;
+      }
+
+      .card-divider {
+        grid-column: 1 / -1;
+        height: 1px;
+        background: var(--color-border-primary);
+        margin-top: 0;
+      }
+
+      button:focus {
+        outline: none;
+      }
+
+      button:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--color-branding-primary-6);
+      }
+
+      @media (max-width: 374px) {
+        .phone {
+          width: 100vw;
+          border-radius: var(--radius-0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone" role="application" aria-label="酒店列表">
+      <div class="page">
+        <header class="nav-header">
+          <div class="nav-header-bg" aria-hidden="true">
+            <img src="assets/nav-bar-linear-background.svg" alt="" />
+          </div>
+          <div class="nav-header-gradient" aria-hidden="true"></div>
+
+          <img class="nav-bar-asset" src="assets/nav-bar.svg" alt="HOTLEL" />
+        </header>
+
+        <main class="content">
+          <div class="content-stack">
+            <section class="search-bar" aria-label="搜索条件">
+              <div class="backfill-search">
+                <div class="backfill-left">
+                  <div class="date-stack" aria-label="入住离店日期">
+                    <span>Mar 30</span>
+                    <span>Apr 2</span>
+                  </div>
+                  <span class="date-divider" aria-hidden="true"></span>
+                  <p class="backfill-destination">Macau</p>
+                </div>
+                <div class="backfill-right" aria-label="人数">
+                  <svg class="people-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M11.4133 5.33357C10.5824 5.32299 9.76729 5.55985 9.07152 6.014C8.37576 6.46815 7.83085 7.11905 7.50617 7.88385C7.18149 8.64865 7.09171 9.49277 7.24826 10.3088C7.40482 11.1247 7.80062 11.8757 8.3853 12.466C8.96997 13.0564 9.71708 13.4594 10.5315 13.6238C11.346 13.7882 12.1909 13.7065 12.9588 13.3892C13.7267 13.0719 14.3828 12.5333 14.8436 11.842C15.3045 11.1506 15.5492 10.3378 15.5466 9.5069C15.5466 8.40696 15.1124 7.35148 14.3384 6.56996C13.5644 5.78845 12.5131 5.34411 11.4133 5.33357ZM4.55992 9.5069C4.55949 8.36691 4.84345 7.24482 5.38606 6.24225C5.92868 5.23968 6.71282 4.38831 7.66747 3.76523C8.62212 3.14215 9.71712 2.76706 10.8533 2.67392C11.9895 2.58077 13.131 2.77253 14.1743 3.23181C15.2177 3.69109 16.13 4.40339 16.8287 5.3042C17.5273 6.20501 17.9903 7.26587 18.1755 8.39071C18.3607 9.51556 18.2625 10.6688 17.8896 11.7461C17.5167 12.8234 16.8809 13.7906 16.0399 14.5602C17.9289 15.3735 19.538 16.7225 20.6684 18.4406C21.7987 20.1586 22.4007 22.1703 22.3999 24.2269V25.5602C22.3999 26.5504 22.0066 27.5 21.3064 28.2001C20.6063 28.9002 19.6567 29.2936 18.6666 29.2936L5.06658 29.2936C4.07752 29.2901 3.12998 28.8956 2.4306 28.1962C1.73123 27.4968 1.33677 26.5493 1.33325 25.5602L1.33325 24.2269C1.34212 22.2919 1.8845 20.3969 2.90073 18.7502C3.91695 17.1036 5.36765 15.7691 7.09325 14.8936C6.29313 14.244 5.64983 13.4223 5.21121 12.4896C4.7726 11.557 4.54998 10.5375 4.55992 9.5069ZM19.7333 5.8269C19.7333 5.47328 19.8737 5.13414 20.1238 4.88409C20.3738 4.63405 20.713 4.49357 21.0666 4.49357C22.2518 4.49397 23.4098 4.84934 24.3913 5.51389C25.3727 6.17844 26.1326 7.12169 26.5731 8.22208C27.0135 9.32247 27.1143 10.5295 26.8624 11.6877C26.6105 12.8459 26.0176 13.9021 25.1599 14.7202C26.5491 15.4617 27.7109 16.5666 28.5211 17.9169C29.3312 19.2672 29.7594 20.8122 29.7599 22.3869V26.0669C29.7599 26.4205 29.6194 26.7597 29.3694 27.0097C29.1193 27.2598 28.7802 27.4002 28.4266 27.4002C28.073 27.4002 27.7338 27.2598 27.4838 27.0097C27.2337 26.7597 27.0933 26.4205 27.0933 26.0669V22.3869C27.0933 20.7885 26.4583 19.2556 25.3281 18.1254C24.1979 16.9952 22.665 16.3602 21.0666 16.3602C20.713 16.3602 20.3738 16.2198 20.1238 15.9697C19.8737 15.7197 19.7333 15.3805 19.7333 15.0269C19.7333 14.6733 19.8737 14.3341 20.1238 14.0841C20.3738 13.834 20.713 13.6936 21.0666 13.6936C21.933 13.6936 22.7638 13.3494 23.3765 12.7368C23.9891 12.1242 24.3333 11.2933 24.3333 10.4269C24.3333 9.56053 23.9891 8.72964 23.3765 8.11702C22.7638 7.5044 21.933 7.16024 21.0666 7.16024C20.8915 7.16024 20.7181 7.12575 20.5563 7.05874C20.3946 6.99174 20.2476 6.89352 20.1238 6.76971C20 6.6459 19.9018 6.49892 19.8347 6.33715C19.7677 6.17538 19.7333 6.002 19.7333 5.8269ZM3.99992 24.2269V25.5602C3.99992 25.8431 4.1123 26.1144 4.31234 26.3145C4.51238 26.5145 4.78369 26.6269 5.06658 26.6269L18.6666 26.6269C18.9495 26.6269 19.2208 26.5145 19.4208 26.3145C19.6209 26.1144 19.7333 25.8431 19.7333 25.5602V24.2269C19.7333 22.1405 18.9044 20.1396 17.4292 18.6643C15.9539 17.189 13.953 16.3602 11.8666 16.3602C9.78021 16.3602 7.7793 17.189 6.30401 18.6643C4.82873 20.1396 3.99992 22.1405 3.99992 24.2269Z" fill="#1A1B2B" />
+                  </svg>
+                  <p class="people-count">2</p>
+                </div>
+              </div>
+              <div class="map-entry" aria-label="地图入口">
+                <svg class="map-icon" viewBox="0 0 116 116" fill="none" aria-hidden="true">
+                  <foreignObject x="0" y="0" width="116" height="116">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6px);clip-path:url(#map_bgblur_clip_path);height:100%;width:100%"></div>
+                  </foreignObject>
+                  <g filter="url(#map_filter_shadow)" data-figma-bg-blur-radius="12">
+                    <path d="M20 40C20 26.7452 30.7452 16 44 16H72C85.2548 16 96 26.7452 96 40V68C96 81.2548 85.2548 92 72 92H44C30.7452 92 20 81.2548 20 68V40Z" fill="white" shape-rendering="crispEdges" />
+                    <path d="M47.535 64.9199C47.3879 64.9199 47.2423 64.891 47.1064 64.8347C46.9705 64.7784 46.847 64.6959 46.743 64.5919C46.639 64.4879 46.5565 64.3644 46.5002 64.2285C46.4439 64.0926 46.415 63.9469 46.415 63.7999V46.9999C46.4151 46.776 46.4821 46.5573 46.6076 46.3719C46.7331 46.1866 46.9113 46.0431 47.1191 45.9599L54.1191 43.1599C54.289 43.092 54.473 43.0667 54.655 43.0863C54.837 43.1059 55.0114 43.1698 55.163 43.2724C55.3145 43.375 55.4386 43.5132 55.5244 43.6749C55.6102 43.8366 55.655 44.0168 55.655 44.1999V60.9999C55.655 61.2237 55.5879 61.4424 55.4625 61.6278C55.337 61.8131 55.1588 61.9566 54.951 62.0398L47.951 64.8398C47.8187 64.8927 47.6775 64.9199 47.535 64.9199ZM48.655 47.7581V62.1456L53.415 60.2416V45.8541L48.655 47.7581Z" fill="#1A1B2B" />
+                    <path d="M68.584 43.0866C68.7659 43.1062 68.9403 43.1705 69.0918 43.2731C69.2433 43.3757 69.3673 43.5138 69.4531 43.6754C69.5389 43.8369 69.5838 44.017 69.584 44.1998V61.0006C69.5839 61.2243 69.517 61.4433 69.3916 61.6286C69.2661 61.8138 69.0876 61.9566 68.8799 62.0397L61.8799 64.8405C61.8569 64.8497 61.833 64.8563 61.8096 64.8639C61.801 64.8667 61.7928 64.8701 61.7842 64.8727C61.7703 64.8768 61.7562 64.8798 61.7422 64.8834C61.7198 64.8892 61.6975 64.8957 61.6748 64.9C61.6057 64.9133 61.5355 64.9205 61.4648 64.9205C61.3567 64.9206 61.2489 64.9034 61.1455 64.8727C61.134 64.8693 61.1228 64.8648 61.1113 64.861C61.0904 64.854 61.0684 64.8487 61.0479 64.8405L54.0479 62.0397C53.8404 61.9566 53.6625 61.8135 53.5371 61.6286C53.4117 61.4433 53.3448 61.2243 53.3447 61.0006V44.1998C53.3449 44.0171 53.3889 43.8369 53.4746 43.6754C53.5604 43.5138 53.6854 43.3757 53.8369 43.2731C53.9884 43.1706 54.1629 43.1062 54.3447 43.0866C54.5265 43.067 54.7101 43.093 54.8799 43.1608L61.4639 45.7936L68.0479 43.1608C68.2177 43.0929 68.4021 43.067 68.584 43.0866ZM62.584 47.7584V54.881C62.584 55.4993 62.0827 56.0006 61.4644 56.0006C60.846 56.0006 60.3447 55.4993 60.3447 54.881V47.7584L55.584 45.8541V60.2418L60.3447 62.1461V59.1203C60.3447 58.5019 60.846 58.0006 61.4644 58.0006C62.0827 58.0006 62.584 58.5019 62.584 59.1203V62.1461L67.3447 60.2418V45.8541L62.584 47.7584Z" fill="#1A1B2B" />
+                  </g>
+                  <defs>
+                    <filter id="map_filter_shadow" x="0" y="0" width="116" height="116" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                      <feOffset dy="4" />
+                      <feGaussianBlur stdDeviation="10" />
+                      <feComposite in2="hardAlpha" operator="out" />
+                      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0" />
+                      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow" />
+                      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape" />
+                    </filter>
+                    <clipPath id="map_bgblur_clip_path" transform="translate(0 0)">
+                      <path d="M20 40C20 26.7452 30.7452 16 44 16H72C85.2548 16 96 26.7452 96 40V68C96 81.2548 85.2548 92 72 92H44C30.7452 92 20 81.2548 20 68V40Z" />
+                    </clipPath>
+                  </defs>
+                </svg>
+              </div>
+            </section>
+
+            <section class="filter-container" aria-label="筛选排序">
+              <div class="filter-bar" style="--filter-count: 4">
+                <button class="filter-action" id="priceStarTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="priceStarSheet">
+                  <span class="filter-label">Price/Star</span>
+                  <span class="filter-dot" aria-hidden="true"></span>
+                  <svg class="filter-chevron" viewBox="142 15 20 13" fill="none" aria-hidden="true">
+                    <path d="M150.22 26.4765L142.648 17.4497C142.155 16.8533 142.233 15.8735 142.828 15.3636C143.088 15.1341 143.424 15.0091 143.771 15.0125H158.896C159.278 15.015 159.645 15.1659 159.918 15.4336C160.45 15.9552 160.485 16.8792 160.019 17.4497L152.447 26.4765C152.313 26.6437 152.144 26.7787 151.951 26.8715C151.758 26.9643 151.547 27.0125 151.333 27.0125C151.119 27.0125 150.908 26.9643 150.715 26.8715C150.523 26.7787 150.353 26.6437 150.22 26.4765Z" fill="#CCCDD3" />
+                  </svg>
+                </button>
+                <button class="filter-action" id="areaTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="areaSheet">
+                  <span class="filter-label">Area</span>
+                  <span class="filter-dot" aria-hidden="true"></span>
+                  <svg class="filter-chevron" viewBox="142 15 20 13" fill="none" aria-hidden="true">
+                    <path d="M150.22 26.4765L142.648 17.4497C142.155 16.8533 142.233 15.8735 142.828 15.3636C143.088 15.1341 143.424 15.0091 143.771 15.0125H158.896C159.278 15.015 159.645 15.1659 159.918 15.4336C160.45 15.9552 160.485 16.8792 160.019 17.4497L152.447 26.4765C152.313 26.6437 152.144 26.7787 151.951 26.8715C151.758 26.9643 151.547 27.0125 151.333 27.0125C151.119 27.0125 150.908 26.9643 150.715 26.8715C150.523 26.7787 150.353 26.6437 150.22 26.4765Z" fill="#CCCDD3" />
+                  </svg>
+                </button>
+                <button class="filter-action" id="sortTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sortSheet">
+                  <span class="filter-label" id="sortLabel">Sort</span>
+                  <span class="filter-dot" aria-hidden="true"></span>
+                  <svg class="filter-chevron" viewBox="142 15 20 13" fill="none" aria-hidden="true">
+                    <path d="M150.22 26.4765L142.648 17.4497C142.155 16.8533 142.233 15.8735 142.828 15.3636C143.088 15.1341 143.424 15.0091 143.771 15.0125H158.896C159.278 15.015 159.645 15.1659 159.918 15.4336C160.45 15.9552 160.485 16.8792 160.019 17.4497L152.447 26.4765C152.313 26.6437 152.144 26.7787 151.951 26.8715C151.758 26.9643 151.547 27.0125 151.333 27.0125C151.119 27.0125 150.908 26.9643 150.715 26.8715C150.523 26.7787 150.353 26.6437 150.22 26.4765Z" fill="#CCCDD3" />
+                  </svg>
+                </button>
+                <button class="filter-action" id="advancedFilterTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="advancedFilterSheet">
+                  <span class="filter-label">Filter</span>
+                  <span class="filter-dot" aria-hidden="true"></span>
+                  <svg class="filter-chevron" viewBox="142 15 20 13" fill="none" aria-hidden="true">
+                    <path d="M150.22 26.4765L142.648 17.4497C142.155 16.8533 142.233 15.8735 142.828 15.3636C143.088 15.1341 143.424 15.0091 143.771 15.0125H158.896C159.278 15.015 159.645 15.1659 159.918 15.4336C160.45 15.9552 160.485 16.8792 160.019 17.4497L152.447 26.4765C152.313 26.6437 152.144 26.7787 151.951 26.8715C151.758 26.9643 151.547 27.0125 151.333 27.0125C151.119 27.0125 150.908 26.9643 150.715 26.8715C150.523 26.7787 150.353 26.6437 150.22 26.4765Z" fill="#CCCDD3" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="tag-filter" aria-label="快捷筛选"></div>
+            </section>
+
+            <section class="card-list" aria-label="酒店结果" aria-busy="false">
+              <div class="list-skeleton" id="hotelListSkeleton" role="status" aria-live="polite" aria-label="酒店列表加载中" aria-hidden="true">
+                <article class="skeleton-hotel-card" aria-hidden="true">
+                  <div class="skeleton-media skeleton-piece"></div>
+                  <div class="skeleton-info">
+                    <div class="skeleton-title long skeleton-piece"></div>
+                    <div class="skeleton-title short skeleton-piece"></div>
+                    <div class="skeleton-stars skeleton-piece"></div>
+                    <div class="skeleton-review">
+                      <div class="skeleton-rating skeleton-piece"></div>
+                      <div class="skeleton-review-copy skeleton-piece"></div>
+                    </div>
+                    <div class="skeleton-line skeleton-distance skeleton-piece"></div>
+                    <div class="skeleton-benefit skeleton-piece"></div>
+                    <div class="skeleton-logo skeleton-piece"></div>
+                    <div class="skeleton-bottom">
+                      <div class="skeleton-scarcity skeleton-piece"></div>
+                      <div class="skeleton-promo-row">
+                        <div class="skeleton-promo skeleton-piece"></div>
+                        <div class="skeleton-promo small skeleton-piece"></div>
+                      </div>
+                      <div class="skeleton-price skeleton-piece"></div>
+                      <div class="skeleton-note skeleton-piece"></div>
+                    </div>
+                  </div>
+                  <div class="skeleton-divider"></div>
+                </article>
+
+                <article class="skeleton-hotel-card" aria-hidden="true">
+                  <div class="skeleton-media skeleton-piece"></div>
+                  <div class="skeleton-info">
+                    <div class="skeleton-title short skeleton-piece"></div>
+                    <div class="skeleton-stars skeleton-piece"></div>
+                    <div class="skeleton-review">
+                      <div class="skeleton-rating skeleton-piece"></div>
+                      <div class="skeleton-review-copy skeleton-piece"></div>
+                    </div>
+                    <div class="skeleton-line skeleton-distance skeleton-piece"></div>
+                    <div class="skeleton-benefit skeleton-piece"></div>
+                    <div class="skeleton-logo skeleton-piece"></div>
+                    <div class="skeleton-bottom">
+                      <div class="skeleton-scarcity skeleton-piece"></div>
+                      <div class="skeleton-promo-row">
+                        <div class="skeleton-promo skeleton-piece"></div>
+                        <div class="skeleton-promo small skeleton-piece"></div>
+                      </div>
+                      <div class="skeleton-price skeleton-piece"></div>
+                      <div class="skeleton-note skeleton-piece"></div>
+                    </div>
+                  </div>
+                  <div class="skeleton-divider"></div>
+                </article>
+
+                <article class="skeleton-hotel-card" aria-hidden="true">
+                  <div class="skeleton-media skeleton-piece"></div>
+                  <div class="skeleton-info">
+                    <div class="skeleton-title long skeleton-piece"></div>
+                    <div class="skeleton-title short skeleton-piece"></div>
+                    <div class="skeleton-stars skeleton-piece"></div>
+                    <div class="skeleton-review">
+                      <div class="skeleton-rating skeleton-piece"></div>
+                      <div class="skeleton-review-copy skeleton-piece"></div>
+                    </div>
+                    <div class="skeleton-line skeleton-distance skeleton-piece"></div>
+                    <div class="skeleton-benefit skeleton-piece"></div>
+                    <div class="skeleton-logo skeleton-piece"></div>
+                    <div class="skeleton-bottom">
+                      <div class="skeleton-promo-row">
+                        <div class="skeleton-promo skeleton-piece"></div>
+                      </div>
+                      <div class="skeleton-price skeleton-piece"></div>
+                      <div class="skeleton-note skeleton-piece"></div>
+                    </div>
+                  </div>
+                  <div class="skeleton-divider"></div>
+                </article>
+              </div>
+              <a class="hotel-card" href="hotel-detail.html" aria-label="查看酒店详情：Pacific Serviced Suites Beach Road Singapore">
+                <div class="hotel-media">
+                  <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=640&q=80" alt="Pacific Serviced Suites Beach Road Singapore 酒店外观" />
+                </div>
+                <div class="hotel-info">
+                  <div class="merchant-block">
+                    <div class="merchant-headline">
+                      <h2 class="hotel-name">Pacific Serviced Suites Beach Road Singapore</h2>
+                      <div class="star-row" aria-label="5 star hotel">
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="review-row">
+                    <div class="rating-label" aria-label="9.1 out of 10, Exceptional">
+                      <img class="rating-label-bg" src="assets/rating-badge-bg.svg" alt="" aria-hidden="true" />
+                      <span class="rating-label-text"><span>9.1</span><span class="rating-label-unit">/ 10</span></span>
+                    </div>
+                    <span class="review-copy"><span>Exceptional</span><span class="review-divider" aria-hidden="true"></span><span>419 reviews</span></span>
+                  </div>
+
+                  <p class="distance">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" aria-hidden="true">
+                      <path d="M12 21s7-5.1 7-11a7 7 0 10-14 0c0 5.9 7 11 7 11z" stroke="currentColor" stroke-width="2" />
+                      <path d="M12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>Near Macau Eiffel Tower</span>
+                  </p>
+
+                  <div class="benefit-label" title="10-min free cancel">
+                    <span class="benefit-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none">
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M21 12a9 9 0 11-3.3-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="benefit-text">10-min free cancel</span>
+                  </div>
+
+                  <img class="merchant-logo" src="assets/供给/Property 1=Agoda.svg" alt="Agoda" />
+
+                  <div class="bottom-block">
+                    <span class="scarcity">Only 2 left</span>
+                    <div class="promo-row" aria-label="优惠标签">
+                      <span class="promo-tag">Bundled buyer price</span>
+                      <span class="promo-tag strong">12% off</span>
+                    </div>
+                    <div class="price-row">
+                      <span class="list-price">HKD 1,234</span>
+                      <span class="price"><span class="currency">HKD</span><span class="amount">1,234</span></span>
+                    </div>
+                    <p class="price-note">3 nights total incl. taxes</p>
+                  </div>
+                </div>
+                <div class="card-divider"></div>
+              </a>
+
+              <a class="hotel-card" href="hotel-detail.html" aria-label="查看酒店详情：The Scarlet Singapore">
+                <div class="hotel-media">
+                  <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=640&q=80" alt="The Scarlet Singapore 酒店外观" />
+                </div>
+                <div class="hotel-info">
+                  <div class="merchant-block">
+                    <div class="merchant-headline">
+                      <h2 class="hotel-name">The Scarlet Singapore</h2>
+                      <div class="star-row" aria-label="5 star hotel">
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="review-row">
+                    <div class="rating-label" aria-label="8.8 out of 10, Excellent">
+                      <img class="rating-label-bg" src="assets/rating-badge-bg.svg" alt="" aria-hidden="true" />
+                      <span class="rating-label-text"><span>8.8</span><span class="rating-label-unit">/ 10</span></span>
+                    </div>
+                    <span class="review-copy"><span>Excellent</span><span class="review-divider" aria-hidden="true"></span><span>286 reviews</span></span>
+                  </div>
+
+                  <p class="distance">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" aria-hidden="true">
+                      <path d="M12 21s7-5.1 7-11a7 7 0 10-14 0c0 5.9 7 11 7 11z" stroke="currentColor" stroke-width="2" />
+                      <path d="M12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>Near Chinatown MRT Station</span>
+                  </p>
+
+                  <div class="benefit-label" title="10-min free cancel">
+                    <span class="benefit-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none">
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M21 12a9 9 0 11-3.3-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="benefit-text">10-min free cancel</span>
+                  </div>
+
+                  <img class="merchant-logo" src="assets/供给/Property 1=Expedia.svg" alt="Expedia" />
+
+                  <div class="bottom-block">
+                    <span class="scarcity">Only 3 left</span>
+                    <div class="promo-row" aria-label="优惠标签">
+                      <span class="promo-tag">Member price</span>
+                      <span class="promo-tag strong">8% off</span>
+                    </div>
+                    <div class="price-row">
+                      <span class="list-price">HKD 1,680</span>
+                      <span class="price"><span class="currency">HKD</span><span class="amount">1,542</span></span>
+                    </div>
+                    <p class="price-note">3 nights total incl. taxes</p>
+                  </div>
+                </div>
+                <div class="card-divider"></div>
+              </a>
+
+              <a class="hotel-card" href="hotel-detail.html" aria-label="查看酒店详情：Village Hotel Bugis Singapore">
+                <div class="hotel-media">
+                  <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=640&q=80" alt="Village Hotel Bugis Singapore 酒店客房" />
+                </div>
+                <div class="hotel-info">
+                  <div class="merchant-block">
+                    <div class="merchant-headline">
+                      <h2 class="hotel-name">Village Hotel Bugis Singapore</h2>
+                      <div class="star-row" aria-label="4 star hotel">
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="review-row">
+                    <div class="rating-label" aria-label="7.4 out of 10, Very good">
+                      <img class="rating-label-bg" src="assets/rating-badge-bg.svg" alt="" aria-hidden="true" />
+                      <span class="rating-label-text"><span>7.4</span><span class="rating-label-unit">/ 10</span></span>
+                    </div>
+                    <span class="review-copy"><span>Very good</span><span class="review-divider" aria-hidden="true"></span><span>612 reviews</span></span>
+                  </div>
+
+                  <p class="distance">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" aria-hidden="true">
+                      <path d="M12 21s7-5.1 7-11a7 7 0 10-14 0c0 5.9 7 11 7 11z" stroke="currentColor" stroke-width="2" />
+                      <path d="M12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>Near Bugis Junction</span>
+                  </p>
+
+                  <div class="benefit-label" title="10-min free cancel">
+                    <span class="benefit-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none">
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M21 12a9 9 0 11-3.3-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="benefit-text">10-min free cancel</span>
+                  </div>
+
+                  <img class="merchant-logo" src="assets/供给/Property 1=美团.svg" alt="美团" />
+
+                  <div class="bottom-block">
+                    <div class="promo-row" aria-label="优惠标签">
+                      <span class="promo-tag">Bundled buyer price</span>
+                    </div>
+                    <div class="price-row">
+                      <span class="list-price">HKD 1,128</span>
+                      <span class="price"><span class="currency">HKD</span><span class="amount">1,018</span></span>
+                    </div>
+                    <p class="price-note">3 nights total incl. taxes</p>
+                  </div>
+                </div>
+                <div class="card-divider"></div>
+              </a>
+
+              <a class="hotel-card" href="hotel-detail.html" aria-label="查看酒店详情：Hotel Mi Rochor Singapore">
+                <div class="hotel-media">
+                  <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=640&q=80" alt="Hotel Mi Rochor Singapore 酒店大堂" />
+                </div>
+                <div class="hotel-info">
+                  <div class="merchant-block">
+                    <div class="merchant-headline">
+                      <h2 class="hotel-name">Hotel Mi Rochor Singapore</h2>
+                      <div class="star-row" aria-label="4 star hotel">
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                        <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="review-row">
+                    <div class="rating-label" aria-label="6.5 out of 10, Good">
+                      <img class="rating-label-bg" src="assets/rating-badge-bg.svg" alt="" aria-hidden="true" />
+                      <span class="rating-label-text"><span>6.5</span><span class="rating-label-unit">/ 10</span></span>
+                    </div>
+                    <span class="review-copy"><span>Good</span><span class="review-divider" aria-hidden="true"></span><span>188 reviews</span></span>
+                  </div>
+
+                  <p class="distance">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" aria-hidden="true">
+                      <path d="M12 21s7-5.1 7-11a7 7 0 10-14 0c0 5.9 7 11 7 11z" stroke="currentColor" stroke-width="2" />
+                      <path d="M12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>Near Rochor MRT Station</span>
+                  </p>
+
+                  <div class="benefit-label" title="10-min free cancel">
+                    <span class="benefit-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="12" height="12" fill="none">
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M21 12a9 9 0 11-3.3-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="benefit-text">10-min free cancel</span>
+                  </div>
+
+                  <img class="merchant-logo" src="assets/供给/Property 1=Agoda.svg" alt="Agoda" />
+
+                  <div class="bottom-block">
+                    <div class="promo-row" aria-label="优惠标签">
+                      <span class="promo-tag strong">5% off</span>
+                    </div>
+                    <div class="price-row">
+                      <span class="list-price">HKD 980</span>
+                      <span class="price"><span class="currency">HKD</span><span class="amount">929</span></span>
+                    </div>
+                    <p class="price-note">3 nights total incl. taxes</p>
+                  </div>
+                </div>
+                <div class="card-divider"></div>
+              </a>
+              <div class="infinite-scroll-end" role="status" aria-live="polite">
+                <p class="infinite-scroll-text">No more results</p>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <div class="filter-sheet-layer" id="priceStarSheet" role="dialog" aria-modal="true" aria-labelledby="priceStarSheetTitle" hidden>
+          <button class="filter-mask" type="button" data-close-filter aria-label="关闭价格和星级筛选"></button>
+          <section class="filter-sheet" aria-label="价格和星级筛选面板">
+            <header class="filter-sheet-header">
+              <h2 class="filter-sheet-title" id="priceStarSheetTitle">Price/Star</h2>
+              <button class="filter-sheet-close" type="button" data-close-filter aria-label="关闭">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </button>
+            </header>
+
+            <div class="filter-sheet-body">
+              <section class="filter-price" aria-label="价格范围">
+                <div class="filter-section-head">
+                  <p class="filter-section-title">Price <span class="muted">(pre night)</span></p>
+                  <p class="filter-range-value" id="priceRangeValue">MYR 0 - MYR 1000+</p>
+                </div>
+                <div class="price-slider" id="priceRangeSlider" aria-label="价格范围" data-min="0" data-max="1000" data-step="50">
+                  <div class="price-slider-base" aria-hidden="true"></div>
+                  <div class="price-slider-track"></div>
+                  <button
+                    class="price-slider-thumb min"
+                    id="priceMinThumb"
+                    type="button"
+                    role="slider"
+                    aria-label="最低价格"
+                    aria-valuemin="0"
+                    aria-valuemax="1000"
+                    aria-valuenow="0"
+                    aria-valuetext="MYR 0"
+                  ></button>
+                  <button
+                    class="price-slider-thumb max"
+                    id="priceMaxThumb"
+                    type="button"
+                    role="slider"
+                    aria-label="最高价格"
+                    aria-valuemin="0"
+                    aria-valuemax="1000"
+                    aria-valuenow="1000"
+                    aria-valuetext="MYR 1000+"
+                  ></button>
+                </div>
+              </section>
+
+              <section class="grade-selector" aria-label="星级">
+                <p class="filter-section-title">Grade</p>
+                <div class="grade-options">
+                  <button class="grade-option" type="button" data-grade="5" aria-pressed="false">
+                    5
+                    <svg class="grade-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                  </button>
+                  <button class="grade-option" type="button" data-grade="4" aria-pressed="false">
+                    4
+                    <svg class="grade-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                  </button>
+                  <button class="grade-option" type="button" data-grade="3" aria-pressed="false">
+                    3
+                    <svg class="grade-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                  </button>
+                  <button class="grade-option" type="button" data-grade="2" aria-pressed="false">
+                    ≤2
+                    <svg class="grade-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.98 6.04 6.67.97-4.83 4.72 1.14 6.64L12 16.99 6.04 20.17l1.14-6.64-4.83-4.72 6.67-.97L12 1.8z"/></svg>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <footer class="filter-sheet-footer">
+              <div class="filter-actions">
+                <button class="filter-sheet-button secondary" type="button" id="clearPriceStar">Reset</button>
+                <button class="filter-sheet-button primary" type="button" id="applyPriceStar">Show Results</button>
+              </div>
+              <div class="filter-home-indicator" aria-hidden="true"></div>
+            </footer>
+          </section>
+        </div>
+
+        <div class="filter-sheet-layer" id="areaSheet" role="dialog" aria-modal="true" aria-labelledby="areaSheetTitle" hidden>
+          <button class="filter-mask" type="button" data-close-area-filter aria-label="关闭区域筛选"></button>
+          <section class="filter-sheet area-sheet" aria-label="区域筛选面板">
+            <header class="filter-sheet-header">
+              <h2 class="filter-sheet-title" id="areaSheetTitle">Area</h2>
+              <button class="filter-sheet-close" type="button" data-close-area-filter aria-label="关闭">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </button>
+            </header>
+
+            <div class="filter-sheet-body area-sheet-body">
+              <nav class="area-category-nav" aria-label="区域分类">
+                <button class="area-category-button is-active" type="button" data-area-category="popular">
+                  Popular
+                  <span class="area-category-dot" aria-hidden="true"></span>
+                </button>
+                <button class="area-category-button" type="button" data-area-category="business">
+                  Business Area
+                  <span class="area-category-dot" aria-hidden="true"></span>
+                </button>
+                <button class="area-category-button" type="button" data-area-category="airport">
+                  Airport station
+                  <span class="area-category-dot" aria-hidden="true"></span>
+                </button>
+                <button class="area-category-button" type="button" data-area-category="subway">
+                  Subway
+                  <span class="area-category-dot" aria-hidden="true"></span>
+                </button>
+                <button class="area-category-button" type="button" data-area-category="landmark">
+                  Landmark
+                  <span class="area-category-dot" aria-hidden="true"></span>
+                </button>
+                <button class="area-category-button" type="button" data-area-category="district">
+                  Administra&shy;tive area
+                  <span class="area-category-dot" aria-hidden="true"></span>
+                </button>
+                <button class="area-category-button" type="button" data-area-category="shopping">
+                  Shopping
+                  <span class="area-category-dot" aria-hidden="true"></span>
+                </button>
+              </nav>
+
+              <div class="area-panels">
+                <section class="area-panel" data-area-panel="popular">
+                  <div class="area-option-list">
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="popular">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">The Londoner Macau</span>
+                        <span class="area-option-meta"><span class="area-option-value">7.97%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="popular">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Studio City Auditorium (Studio City Store)</span>
+                        <span class="area-option-meta"><span class="area-option-value">5.68%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="popular">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Taipa</span>
+                        <span class="area-option-meta"><span class="area-option-value">3.6%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="popular">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Ruada Cunha</span>
+                        <span class="area-option-meta"><span class="area-option-value">2.9%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="popular">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Macau Fisherman’s Wharf</span>
+                        <span class="area-option-meta"><span class="area-option-value">2.0%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </section>
+
+                <section class="area-panel" data-area-panel="business" hidden>
+                  <div class="area-option-list">
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="business">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Cotai Strip</span>
+                        <span class="area-option-meta"><span class="area-option-value">6.21%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="business">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">NAPE</span>
+                        <span class="area-option-meta"><span class="area-option-value">4.42%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="business">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Central Macau</span>
+                        <span class="area-option-meta"><span class="area-option-value">3.89%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </section>
+
+                <section class="area-panel" data-area-panel="airport" hidden>
+                  <div class="area-option-list">
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="airport">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Macau International Airport</span>
+                        <span class="area-option-meta"><span class="area-option-value">5.11%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="airport">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Taipa Ferry Terminal</span>
+                        <span class="area-option-meta"><span class="area-option-value">3.64%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="airport">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Border Gate</span>
+                        <span class="area-option-meta"><span class="area-option-value">2.73%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </section>
+
+                <section class="area-panel" data-area-panel="subway" hidden>
+                  <div class="area-option-list">
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="subway">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">East Asian Games Station</span>
+                        <span class="area-option-meta"><span class="area-option-value">4.08%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="subway">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Lotus Station</span>
+                        <span class="area-option-meta"><span class="area-option-value">2.62%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="subway">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Pai Kok Station</span>
+                        <span class="area-option-meta"><span class="area-option-value">1.94%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </section>
+
+                <section class="area-panel" data-area-panel="landmark" hidden>
+                  <div class="area-option-list">
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="landmark">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Macau Eiffel Tower</span>
+                        <span class="area-option-meta"><span class="area-option-value">5.54%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="landmark">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Galaxy Arena</span>
+                        <span class="area-option-meta"><span class="area-option-value">4.06%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="landmark">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Senado Square</span>
+                        <span class="area-option-meta"><span class="area-option-value">3.17%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </section>
+
+                <section class="area-panel" data-area-panel="district" hidden>
+                  <div class="area-option-list">
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="district">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Taipa</span>
+                        <span class="area-option-meta"><span class="area-option-value">4.58%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="district">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Macau Peninsula</span>
+                        <span class="area-option-meta"><span class="area-option-value">3.81%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="district">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Cotai</span>
+                        <span class="area-option-meta"><span class="area-option-value">3.29%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </section>
+
+                <section class="area-panel" data-area-panel="shopping" hidden>
+                  <div class="area-option-list">
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="shopping">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Shoppes at Venetian</span>
+                        <span class="area-option-meta"><span class="area-option-value">4.93%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="shopping">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Studio City Macau</span>
+                        <span class="area-option-meta"><span class="area-option-value">3.37%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                    <button class="area-option-row filter-check-row" type="button" aria-pressed="false" data-area-filter-option data-area-category-key="shopping">
+                      <span class="area-option-copy">
+                        <span class="area-option-title">Rua do Cunha</span>
+                        <span class="area-option-meta"><span class="area-option-value">2.28%</span> of users choice</span>
+                      </span>
+                      <span class="filter-check-control" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </section>
+              </div>
+            </div>
+
+            <footer class="filter-sheet-footer">
+              <div class="filter-actions">
+                <button class="filter-sheet-button secondary" type="button" id="clearAreaFilter">Reset</button>
+                <button class="filter-sheet-button primary" type="button" id="applyAreaFilter">Show Results</button>
+              </div>
+              <div class="filter-home-indicator" aria-hidden="true"></div>
+            </footer>
+          </section>
+        </div>
+
+        <div class="filter-sheet-layer" id="sortSheet" role="dialog" aria-modal="true" aria-labelledby="sortSheetTitle" hidden>
+          <button class="filter-mask" type="button" data-close-sort aria-label="关闭排序选择"></button>
+          <section class="filter-sheet sort-sheet-panel" aria-label="排序选择面板">
+            <header class="filter-sheet-header">
+              <h2 class="filter-sheet-title" id="sortSheetTitle">Sort</h2>
+              <button class="filter-sheet-close" type="button" data-close-sort aria-label="关闭">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </button>
+            </header>
+
+            <div class="sort-options" role="radiogroup" aria-label="排序方式">
+              <button class="sort-option is-selected" type="button" role="radio" aria-checked="true" data-label="Best Match" data-default="true">
+                <span class="sort-option-label">Best Match</span>
+                <svg class="sort-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12.4l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button class="sort-option" type="button" role="radio" aria-checked="false" data-label="Distance (Near to Far)">
+                <span class="sort-option-label">Distance (Near to Far)</span>
+                <svg class="sort-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12.4l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button class="sort-option" type="button" role="radio" aria-checked="false" data-label="Lowest Price">
+                <span class="sort-option-label">Lowest Price</span>
+                <svg class="sort-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12.4l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button class="sort-option" type="button" role="radio" aria-checked="false" data-label="Highest Price">
+                <span class="sort-option-label">Highest Price</span>
+                <svg class="sort-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12.4l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button class="sort-option" type="button" role="radio" aria-checked="false" data-label="Star Rating (5 to 0)">
+                <span class="sort-option-label">Star Rating (5 to 0)</span>
+                <svg class="sort-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12.4l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button class="sort-option" type="button" role="radio" aria-checked="false" data-label="Top Reviewed">
+                <span class="sort-option-label">Top Reviewed</span>
+                <svg class="sort-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12.4l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="filter-home-indicator" aria-hidden="true"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="filter-sheet-layer" id="advancedFilterSheet" role="dialog" aria-modal="true" aria-labelledby="advancedFilterSheetTitle" hidden>
+          <button class="filter-mask" type="button" data-close-advanced-filter aria-label="关闭高级筛选"></button>
+          <section class="filter-sheet advanced-filter-sheet" aria-label="高级筛选面板">
+            <header class="filter-sheet-header">
+              <h2 class="filter-sheet-title" id="advancedFilterSheetTitle">Filter</h2>
+              <button class="filter-sheet-close" type="button" data-close-advanced-filter aria-label="关闭">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </button>
+            </header>
+
+      <div class="filter-sheet-body advanced-filter-body">
+        <section class="filter-group" id="recentFilterGroup" aria-label="Popular Filters" hidden>
+          <p class="filter-section-title">Popular Filters</p>
+          <div class="filter-list" id="recentFilterList"></div>
+        </section>
+        <section class="filter-group" aria-label="Guest Rating">
+                <p class="filter-section-title">Guest Rating</p>
+                <div class="filter-list">
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Exceptional (9+)</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Excellent (8+)</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Very good (7+)</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Good (6+)</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </section>
+
+              <section class="filter-group" aria-label="Hotel Brand">
+                <p class="filter-section-title">Hotel Brand</p>
+                <div class="filter-subgroup-header" id="hotelBrandPopularHeader" hidden>
+                  <p class="filter-subgroup-title">Popular</p>
+                </div>
+                <div class="filter-list" id="hotelBrandList">
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Citadines</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Ascott</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Radisson Individuals</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Ibis</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">OZO</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Holiday Inn</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <div class="filter-panel" id="hotelBrandExpandedPanel" hidden>
+                  <section class="filter-subgroup" aria-label="Luxury brands">
+                    <div class="filter-subgroup-header">
+                      <p class="filter-subgroup-title">High-end</p>
+                      <button class="filter-show-more" type="button" data-expand-toggle="hotelBrandLuxuryList" aria-expanded="false">
+                        <span>Show More</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="filter-subgroup-list" id="hotelBrandLuxuryList">
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                        <span class="filter-check-label">St. Regis</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                        <span class="filter-check-label">W Hotels</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                        <span class="filter-check-label">Conrad</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                        <span class="filter-check-label">Shangri-La</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option hidden data-collapsed-row="hotelBrandLuxuryList">
+                        <span class="filter-check-label">Ritz-Carlton</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option hidden data-collapsed-row="hotelBrandLuxuryList">
+                        <span class="filter-check-label">Four Seasons</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option hidden data-collapsed-row="hotelBrandLuxuryList">
+                        <span class="filter-check-label">Mandarin Oriental</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option hidden data-collapsed-row="hotelBrandLuxuryList">
+                        <span class="filter-check-label">Rosewood</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option hidden data-collapsed-row="hotelBrandLuxuryList">
+                        <span class="filter-check-label">JW Marriott</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </section>
+
+                  <section class="filter-subgroup" aria-label="Comfort brands">
+                    <div class="filter-subgroup-header">
+                      <p class="filter-subgroup-title">Comfort</p>
+                      <button class="filter-show-more" type="button" data-expand-toggle="hotelBrandComfortList" aria-expanded="false">
+                        <span>Show More</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="filter-subgroup-list" id="hotelBrandComfortList">
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                        <span class="filter-check-label">Novotel</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                        <span class="filter-check-label">Mercure</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                        <span class="filter-check-label">Holiday Inn Express</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                        <span class="filter-check-label">Courtyard</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option hidden data-collapsed-row="hotelBrandComfortList">
+                        <span class="filter-check-label">Aloft</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option hidden data-collapsed-row="hotelBrandComfortList">
+                        <span class="filter-check-label">M Social</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option hidden data-collapsed-row="hotelBrandComfortList">
+                        <span class="filter-check-label">Hilton Garden Inn</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                      <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option hidden data-collapsed-row="hotelBrandComfortList">
+                        <span class="filter-check-label">Holiday Inn Resort</span>
+                        <span class="filter-check-control" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                  </section>
+                </div>
+                <button class="filter-show-more" type="button" data-expand-toggle="hotelBrandRoot" data-expand-panel="hotelBrandExpandedPanel" data-expand-header="hotelBrandPopularHeader" aria-expanded="false">
+                  <span>Show More</span>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </section>
+
+              <section class="filter-group" aria-label="Amenities">
+                <p class="filter-section-title">Amenities</p>
+                <div class="filter-list">
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Swimming pool</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Internet</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Car park</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Airport transfer</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span class="filter-check-label">Garden</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </section>
+
+              <section class="filter-group" aria-label="Meals">
+                <p class="filter-section-title">Meals</p>
+                <div class="filter-list">
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span>Breakfast Included</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </section>
+
+              <section class="filter-group" aria-label="Booking Policy">
+                <p class="filter-section-title">Booking Policy</p>
+                <div class="filter-list">
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span>Free Cancellation</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                  <button class="filter-check-row" type="button" aria-pressed="false" data-advanced-filter-option>
+                    <span>Instant Confirmation</span>
+                    <span class="filter-check-control" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <footer class="filter-sheet-footer">
+              <div class="filter-actions">
+                <button class="filter-sheet-button secondary" type="button" id="clearAdvancedFilter">Reset</button>
+                <button class="filter-sheet-button primary" type="button" id="applyAdvancedFilter">Show Results</button>
+              </div>
+              <div class="filter-home-indicator" aria-hidden="true"></div>
+            </footer>
+          </section>
+        </div>
+      </div>
+    </div>
+    <script>
+      const priceStarTrigger = document.getElementById("priceStarTrigger");
+      const priceStarSheet = document.getElementById("priceStarSheet");
+      const closeFilterControls = document.querySelectorAll("[data-close-filter]");
+      const gradeOptions = document.querySelectorAll(".grade-option");
+      const clearPriceStar = document.getElementById("clearPriceStar");
+      const applyPriceStar = document.getElementById("applyPriceStar");
+      const priceRangeSlider = document.getElementById("priceRangeSlider");
+      const priceMinThumb = document.getElementById("priceMinThumb");
+      const priceMaxThumb = document.getElementById("priceMaxThumb");
+      const priceRangeValue = document.getElementById("priceRangeValue");
+      const sortTrigger = document.getElementById("sortTrigger");
+      const sortSheet = document.getElementById("sortSheet");
+      const closeSortControls = document.querySelectorAll("[data-close-sort]");
+      const sortOptions = document.querySelectorAll(".sort-option");
+      const areaTrigger = document.getElementById("areaTrigger");
+      const areaSheet = document.getElementById("areaSheet");
+      const closeAreaFilterControls = document.querySelectorAll("[data-close-area-filter]");
+      const areaFilterOptions = document.querySelectorAll("[data-area-filter-option]");
+      const areaCategoryButtons = document.querySelectorAll("[data-area-category]");
+      const areaPanels = document.querySelectorAll("[data-area-panel]");
+      const clearAreaFilter = document.getElementById("clearAreaFilter");
+      const applyAreaFilter = document.getElementById("applyAreaFilter");
+      const advancedFilterTrigger = document.getElementById("advancedFilterTrigger");
+      const advancedFilterSheet = document.getElementById("advancedFilterSheet");
+      const closeAdvancedFilterControls = document.querySelectorAll("[data-close-advanced-filter]");
+    const advancedFilterOptions = document.querySelectorAll("[data-advanced-filter-option]");
+    const recentFilterGroup = document.getElementById("recentFilterGroup");
+    const recentFilterList = document.getElementById("recentFilterList");
+    const clearAdvancedFilter = document.getElementById("clearAdvancedFilter");
+    const applyAdvancedFilter = document.getElementById("applyAdvancedFilter");
+    let recentAppliedFilterKeys = [];
+    let advancedFilterInteractionOrder = [];
+      const expandToggles = document.querySelectorAll("[data-expand-toggle]");
+      const tagFilter = document.querySelector(".tag-filter");
+      const cardList = document.querySelector(".card-list");
+      const hotelListSkeleton = document.getElementById("hotelListSkeleton");
+      const refreshListControls = document.querySelectorAll("[data-refresh-list]");
+      const backfillSearch = document.querySelector(".backfill-search");
+      let refreshTimer;
+      const appliedPriceState = {
+        minValue: Number(priceRangeSlider.dataset.min),
+        maxValue: Number(priceRangeSlider.dataset.max),
+        grades: []
+      };
+      const priceRange = {
+        min: Number(priceRangeSlider.dataset.min),
+        max: Number(priceRangeSlider.dataset.max),
+        step: Number(priceRangeSlider.dataset.step),
+        minValue: Number(priceRangeSlider.dataset.min),
+        maxValue: Number(priceRangeSlider.dataset.max)
+      };
+      const defaultQuickFilters = [
+        { label: "10-min free cancel", icon: "clock" },
+        { label: "Summer Deals" },
+        { label: "Breakfast Included" }
+      ];
+
+      function createQuickFilterPillMarkup({ label, icon, active = false, type = "default", key = "" }) {
+        const iconMarkup = icon === "clock"
+          ? `<svg class="tag-pill-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d="M21 12a9 9 0 11-3.3-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>`
+          : "";
+        const activeClass = active ? " is-active" : "";
+        const pressed = active ? "true" : "false";
+        const dataKey = key ? ` data-filter-key="${key}"` : "";
+        return `<button class="tag-pill${activeClass}" type="button" aria-pressed="${pressed}" data-pill-type="${type}"${dataKey}>${iconMarkup}${label}</button>`;
+      }
+
+      function getAdvancedFilterLabel(option) {
+        const labelNode = option.querySelector(".filter-check-label");
+        if (option.dataset.filterLabel) {
+          return option.dataset.filterLabel.trim();
+        }
+        return (labelNode?.textContent || option.textContent || "").trim();
+      }
+
+      function getAdvancedFilterOption(filterKey) {
+        return Array.from(advancedFilterOptions).find((option) => option.dataset.filterKey === filterKey);
+      }
+
+      function renderRecentFilterGroup() {
+        const recentOptions = recentAppliedFilterKeys
+          .map((filterKey) => getAdvancedFilterOption(filterKey))
+          .filter(Boolean);
+
+        recentFilterGroup.hidden = recentOptions.length === 0;
+        recentFilterList.replaceChildren();
+
+        recentOptions.forEach((option) => {
+          const selected = option.classList.contains("is-selected");
+          const mirror = document.createElement("button");
+          mirror.className = `filter-check-row${selected ? " is-selected" : ""}`;
+          mirror.type = "button";
+          mirror.dataset.recentFilterKey = option.dataset.filterKey;
+          mirror.setAttribute("aria-pressed", String(selected));
+
+          const label = document.createElement("span");
+          label.className = "filter-check-label";
+          label.textContent = getAdvancedFilterLabel(option);
+
+          const control = document.createElement("span");
+          control.className = "filter-check-control";
+          control.setAttribute("aria-hidden", "true");
+
+          mirror.append(label, control);
+          recentFilterList.append(mirror);
+        });
+      }
+
+      function setAdvancedFilterDraftOption(option, selected, trackInteraction = true) {
+        option.classList.toggle("is-selected", selected);
+        option.setAttribute("aria-pressed", String(selected));
+
+        if (trackInteraction) {
+          const filterKey = option.dataset.filterKey;
+          advancedFilterInteractionOrder = advancedFilterInteractionOrder.filter((key) => key !== filterKey);
+          if (selected) {
+            advancedFilterInteractionOrder.push(filterKey);
+          }
+        }
+
+        renderRecentFilterGroup();
+        updateAdvancedFilterFooterState();
+      }
+
+      function commitRecentAdvancedFilters() {
+        const selectedKeys = new Set(
+          Array.from(advancedFilterOptions)
+            .filter((option) => option.classList.contains("is-selected"))
+            .map((option) => option.dataset.filterKey)
+        );
+        const retainedKeys = recentAppliedFilterKeys
+          .slice()
+          .reverse()
+          .filter((key) => selectedKeys.has(key));
+        const interactedKeys = advancedFilterInteractionOrder.filter((key) => selectedKeys.has(key));
+        const orderedKeys = [...retainedKeys, ...interactedKeys]
+          .filter((key, index, keys) => keys.lastIndexOf(key) === index);
+
+        recentAppliedFilterKeys = orderedKeys.slice(-3).reverse();
+        advancedFilterInteractionOrder = [];
+        renderRecentFilterGroup();
+      }
+
+      function renderQuickFilterRail() {
+        const appliedAdvancedOptions = Array.from(advancedFilterOptions).filter((option) => option.dataset.applied === "true");
+        if (appliedAdvancedOptions.length > 0) {
+          tagFilter.innerHTML = appliedAdvancedOptions.map((option) => createQuickFilterPillMarkup({
+            label: getAdvancedFilterLabel(option),
+            active: true,
+            type: "advanced",
+            key: option.dataset.filterKey
+          })).join("");
+          return;
+        }
+
+        tagFilter.innerHTML = defaultQuickFilters.map((item) => createQuickFilterPillMarkup({
+          label: item.label,
+          icon: item.icon,
+          active: false,
+          type: "default"
+        })).join("");
+      }
+
+      function updatePriceStarValueState() {
+        const hasSelectedGrade = appliedPriceState.grades.length > 0;
+        const hasCustomPriceRange = appliedPriceState.minValue !== priceRange.min || appliedPriceState.maxValue !== priceRange.max;
+        priceStarTrigger.classList.toggle("has-value", hasSelectedGrade || hasCustomPriceRange);
+      }
+
+      function formatPriceValue(value) {
+        return value === priceRange.max ? `MYR ${value}+` : `MYR ${value}`;
+      }
+
+      function formatPriceRange() {
+        return `${formatPriceValue(priceRange.minValue)} - ${formatPriceValue(priceRange.maxValue)}`;
+      }
+
+      function toPercent(value) {
+        return ((value - priceRange.min) / (priceRange.max - priceRange.min)) * 100;
+      }
+
+      function snapPrice(value) {
+        const stepped = Math.round(value / priceRange.step) * priceRange.step;
+        return Math.min(priceRange.max, Math.max(priceRange.min, stepped));
+      }
+
+      function setPriceRange(nextMinValue, nextMaxValue) {
+        priceRange.minValue = Math.min(snapPrice(nextMinValue), priceRange.maxValue);
+        priceRange.maxValue = Math.max(snapPrice(nextMaxValue), priceRange.minValue);
+
+        priceRangeSlider.style.setProperty("--range-min", `${toPercent(priceRange.minValue)}%`);
+        priceRangeSlider.style.setProperty("--range-max", `${toPercent(priceRange.maxValue)}%`);
+        priceRangeValue.textContent = formatPriceRange();
+
+        priceMinThumb.setAttribute("aria-valuenow", String(priceRange.minValue));
+        priceMinThumb.setAttribute("aria-valuetext", formatPriceValue(priceRange.minValue));
+        priceMaxThumb.setAttribute("aria-valuenow", String(priceRange.maxValue));
+        priceMaxThumb.setAttribute("aria-valuetext", formatPriceValue(priceRange.maxValue));
+        updatePriceStarFooterState();
+      }
+
+      function syncPriceStarDraftFromApplied() {
+        gradeOptions.forEach((option) => {
+          const selected = appliedPriceState.grades.includes(option.dataset.grade);
+          option.classList.toggle("is-selected", selected);
+          option.setAttribute("aria-pressed", String(selected));
+        });
+        setPriceRange(appliedPriceState.minValue, appliedPriceState.maxValue);
+        updatePriceStarFooterState();
+      }
+
+      function applyPriceStarDraft() {
+        appliedPriceState.minValue = priceRange.minValue;
+        appliedPriceState.maxValue = priceRange.maxValue;
+        appliedPriceState.grades = Array.from(gradeOptions)
+          .filter((option) => option.classList.contains("is-selected"))
+          .map((option) => option.dataset.grade);
+        updatePriceStarValueState();
+      }
+
+      function priceStarHasDraftSelection() {
+        return priceRange.minValue !== priceRange.min
+          || priceRange.maxValue !== priceRange.max
+          || Array.from(gradeOptions).some((option) => option.classList.contains("is-selected"));
+      }
+
+      function areaHasDraftSelection() {
+        return Array.from(areaFilterOptions).some((option) => option.classList.contains("is-selected"));
+      }
+
+      function advancedFilterHasDraftSelection() {
+        return Array.from(advancedFilterOptions).some((option) => option.classList.contains("is-selected"));
+      }
+
+      function updatePriceStarFooterState() {
+        const hasSelection = priceStarHasDraftSelection();
+        clearPriceStar.disabled = !hasSelection;
+        applyPriceStar.disabled = !hasSelection;
+      }
+
+      function updateAreaFooterState() {
+        const hasSelection = areaHasDraftSelection();
+        clearAreaFilter.disabled = !hasSelection;
+        applyAreaFilter.disabled = !hasSelection;
+      }
+
+      function updateAdvancedFilterFooterState() {
+        const hasSelection = advancedFilterHasDraftSelection();
+        clearAdvancedFilter.disabled = !hasSelection;
+        applyAdvancedFilter.disabled = !hasSelection;
+      }
+
+      function getPriceFromPointer(event) {
+        const rect = priceRangeSlider.getBoundingClientRect();
+        const percent = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+        return snapPrice(priceRange.min + percent * (priceRange.max - priceRange.min));
+      }
+
+      function startPriceDrag(type, event) {
+        event.preventDefault();
+        const moveThumb = (moveEvent) => {
+          const value = getPriceFromPointer(moveEvent);
+          if (type === "min") {
+            setPriceRange(value, priceRange.maxValue);
+          } else {
+            setPriceRange(priceRange.minValue, value);
+          }
+        };
+        const stopDrag = () => {
+          window.removeEventListener("pointermove", moveThumb);
+          window.removeEventListener("pointerup", stopDrag);
+          window.removeEventListener("pointercancel", stopDrag);
+        };
+
+        moveThumb(event);
+        window.addEventListener("pointermove", moveThumb);
+        window.addEventListener("pointerup", stopDrag);
+        window.addEventListener("pointercancel", stopDrag);
+      }
+
+      function handlePriceKey(type, event) {
+        const isMin = type === "min";
+        let nextValue = isMin ? priceRange.minValue : priceRange.maxValue;
+        if (event.key === "ArrowLeft" || event.key === "ArrowDown") nextValue -= priceRange.step;
+        if (event.key === "ArrowRight" || event.key === "ArrowUp") nextValue += priceRange.step;
+        if (event.key === "Home") nextValue = priceRange.min;
+        if (event.key === "End") nextValue = priceRange.max;
+        if (nextValue === (isMin ? priceRange.minValue : priceRange.maxValue)) return;
+
+        event.preventDefault();
+        if (isMin) {
+          setPriceRange(nextValue, priceRange.maxValue);
+        } else {
+          setPriceRange(priceRange.minValue, nextValue);
+        }
+      }
+
+      function updateSortValueState(selectedOption) {
+        sortTrigger.classList.toggle("has-value", selectedOption.dataset.default !== "true");
+      }
+
+      function hasAppliedSelection(options) {
+        return Array.from(options).some((option) => option.dataset.applied === "true");
+      }
+
+      function syncToggleGroupFromApplied(options) {
+        options.forEach((option) => {
+          const applied = option.dataset.applied === "true";
+          option.classList.toggle("is-selected", applied);
+          option.setAttribute("aria-pressed", String(applied));
+        });
+      }
+
+      function applyToggleGroupState(options) {
+        options.forEach((option) => {
+          option.dataset.applied = String(option.classList.contains("is-selected"));
+        });
+      }
+
+      function updateAreaValueState() {
+        areaTrigger.classList.toggle("has-value", hasAppliedSelection(areaFilterOptions));
+      }
+
+      function setActiveAreaCategory(categoryKey) {
+        areaCategoryButtons.forEach((button) => {
+          button.classList.toggle("is-active", button.dataset.areaCategory === categoryKey);
+        });
+        areaPanels.forEach((panel) => {
+          panel.hidden = panel.dataset.areaPanel !== categoryKey;
+        });
+      }
+
+      function updateAreaCategoryMarkers() {
+        areaCategoryButtons.forEach((button) => {
+          const categoryKey = button.dataset.areaCategory;
+          const hasSelection = Array.from(areaFilterOptions).some((option) => (
+            option.dataset.areaCategoryKey === categoryKey && option.classList.contains("is-selected")
+          ));
+          button.classList.toggle("has-selection", hasSelection);
+        });
+      }
+
+      function updateAdvancedFilterValueState() {
+        advancedFilterTrigger.classList.toggle("has-value", hasAppliedSelection(advancedFilterOptions));
+        renderQuickFilterRail();
+      }
+
+      function resetDisclosureToggle(toggle) {
+        if (!toggle) return;
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.classList.remove("is-expanded");
+        const label = toggle.querySelector("span");
+        if (label) {
+          label.textContent = "Show More";
+        }
+      }
+
+      function resetHotelBrandDisclosureState() {
+        const rootToggle = document.querySelector('[data-expand-toggle="hotelBrandRoot"]');
+        const rootPanel = document.getElementById("hotelBrandExpandedPanel");
+        const popularHeader = document.getElementById("hotelBrandPopularHeader");
+        const subgroupTargets = ["hotelBrandLuxuryList", "hotelBrandComfortList"];
+
+        subgroupTargets.forEach((target) => {
+          const subgroupToggle = document.querySelector(`[data-expand-toggle="${target}"]`);
+          const hiddenRows = document.querySelectorAll(`[data-collapsed-row="${target}"]`);
+          resetDisclosureToggle(subgroupToggle);
+          hiddenRows.forEach((row) => {
+            row.hidden = true;
+          });
+        });
+
+        resetDisclosureToggle(rootToggle);
+        if (rootPanel) {
+          rootPanel.hidden = true;
+        }
+        if (popularHeader) {
+          popularHeader.hidden = true;
+        }
+      }
+
+      function refreshHotelList() {
+        window.clearTimeout(refreshTimer);
+        cardList.classList.add("is-refreshing");
+        cardList.setAttribute("aria-busy", "true");
+        hotelListSkeleton.setAttribute("aria-hidden", "false");
+        cardList.scrollTo({ top: 0, behavior: "smooth" });
+
+        refreshTimer = window.setTimeout(() => {
+          cardList.classList.remove("is-refreshing");
+          cardList.setAttribute("aria-busy", "false");
+          hotelListSkeleton.setAttribute("aria-hidden", "true");
+        }, 900);
+      }
+
+      function setPriceStarSheet(open) {
+        if (open) {
+          syncPriceStarDraftFromApplied();
+        }
+        priceStarSheet.hidden = !open;
+        priceStarSheet.classList.toggle("is-open", open);
+        priceStarTrigger.setAttribute("aria-expanded", String(open));
+        if (open) {
+          priceStarSheet.querySelector(".filter-sheet-close").focus();
+        } else {
+          priceStarTrigger.focus();
+        }
+      }
+
+      priceStarTrigger.addEventListener("click", () => setPriceStarSheet(true));
+
+      closeFilterControls.forEach((control) => {
+        control.addEventListener("click", () => setPriceStarSheet(false));
+      });
+
+      function setSortSheet(open) {
+        sortSheet.hidden = !open;
+        sortSheet.classList.toggle("is-open", open);
+        sortTrigger.setAttribute("aria-expanded", String(open));
+        if (open) {
+          sortSheet.querySelector(".filter-sheet-close").focus();
+        } else {
+          sortTrigger.focus();
+        }
+      }
+
+      sortTrigger.addEventListener("click", () => setSortSheet(true));
+
+      closeSortControls.forEach((control) => {
+        control.addEventListener("click", () => setSortSheet(false));
+      });
+
+      function setAreaSheet(open) {
+        if (open) {
+          syncToggleGroupFromApplied(areaFilterOptions);
+          updateAreaCategoryMarkers();
+          updateAreaFooterState();
+        }
+        areaSheet.hidden = !open;
+        areaSheet.classList.toggle("is-open", open);
+        areaTrigger.setAttribute("aria-expanded", String(open));
+        if (open) {
+          areaSheet.querySelector(".filter-sheet-close").focus();
+        } else {
+          areaTrigger.focus();
+        }
+      }
+
+      areaTrigger.addEventListener("click", () => setAreaSheet(true));
+
+      closeAreaFilterControls.forEach((control) => {
+        control.addEventListener("click", () => setAreaSheet(false));
+      });
+
+      function setAdvancedFilterSheet(open) {
+        if (open) {
+          syncToggleGroupFromApplied(advancedFilterOptions);
+          advancedFilterInteractionOrder = [];
+          renderRecentFilterGroup();
+          resetHotelBrandDisclosureState();
+          updateAdvancedFilterFooterState();
+        }
+        advancedFilterSheet.hidden = !open;
+        advancedFilterSheet.classList.toggle("is-open", open);
+        advancedFilterTrigger.setAttribute("aria-expanded", String(open));
+        if (open) {
+          advancedFilterSheet.querySelector(".filter-sheet-close").focus();
+        } else {
+          advancedFilterTrigger.focus();
+        }
+      }
+
+      advancedFilterTrigger.addEventListener("click", () => setAdvancedFilterSheet(true));
+
+      closeAdvancedFilterControls.forEach((control) => {
+        control.addEventListener("click", () => setAdvancedFilterSheet(false));
+      });
+
+      priceMinThumb.addEventListener("pointerdown", (event) => startPriceDrag("min", event));
+      priceMaxThumb.addEventListener("pointerdown", (event) => startPriceDrag("max", event));
+      priceMinThumb.addEventListener("keydown", (event) => handlePriceKey("min", event));
+      priceMaxThumb.addEventListener("keydown", (event) => handlePriceKey("max", event));
+
+      sortOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+          sortOptions.forEach((item) => {
+            item.classList.remove("is-selected");
+            item.setAttribute("aria-checked", "false");
+          });
+          option.classList.add("is-selected");
+          option.setAttribute("aria-checked", "true");
+          updateSortValueState(option);
+          setSortSheet(false);
+          refreshHotelList();
+        });
+      });
+
+      advancedFilterOptions.forEach((option, index) => {
+        option.dataset.filterKey = `advanced-filter-${index}`;
+      });
+
+      tagFilter.addEventListener("click", (event) => {
+        const pill = event.target.closest(".tag-pill");
+        if (!pill) return;
+
+        const pillType = pill.dataset.pillType;
+        if (pillType === "advanced") {
+          const targetOption = Array.from(advancedFilterOptions).find((option) => option.dataset.filterKey === pill.dataset.filterKey);
+          if (!targetOption) return;
+
+          targetOption.dataset.applied = "false";
+          targetOption.classList.remove("is-selected");
+          targetOption.setAttribute("aria-pressed", "false");
+          recentAppliedFilterKeys = recentAppliedFilterKeys.filter((key) => key !== targetOption.dataset.filterKey);
+          renderRecentFilterGroup();
+
+          updateAdvancedFilterValueState();
+          updateAdvancedFilterFooterState();
+          refreshHotelList();
+          return;
+        }
+
+        const nextSelected = !pill.classList.contains("is-active");
+        pill.classList.toggle("is-active", nextSelected);
+        pill.setAttribute("aria-pressed", String(nextSelected));
+        refreshHotelList();
+      });
+
+      refreshListControls.forEach((control) => {
+        control.addEventListener("click", refreshHotelList);
+      });
+
+      backfillSearch.addEventListener("click", refreshHotelList);
+
+      let tagDragStartX = 0;
+      let tagDragScrollLeft = 0;
+      let tagIsDragging = false;
+
+      tagFilter.addEventListener("pointerdown", (event) => {
+        tagIsDragging = true;
+        tagDragStartX = event.clientX;
+        tagDragScrollLeft = tagFilter.scrollLeft;
+        tagFilter.classList.add("is-dragging");
+      });
+
+      tagFilter.addEventListener("pointermove", (event) => {
+        if (!tagIsDragging) return;
+        tagFilter.scrollLeft = tagDragScrollLeft - (event.clientX - tagDragStartX);
+      });
+
+      ["pointerup", "pointercancel", "pointerleave"].forEach((eventName) => {
+        tagFilter.addEventListener(eventName, () => {
+          tagIsDragging = false;
+          tagFilter.classList.remove("is-dragging");
+        });
+      });
+
+      gradeOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+          option.classList.toggle("is-selected");
+          option.setAttribute("aria-pressed", String(option.classList.contains("is-selected")));
+          updatePriceStarFooterState();
+        });
+      });
+
+      advancedFilterOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+          const nextSelected = !option.classList.contains("is-selected");
+          setAdvancedFilterDraftOption(option, nextSelected);
+        });
+      });
+
+      recentFilterList.addEventListener("click", (event) => {
+        const mirror = event.target.closest("[data-recent-filter-key]");
+        if (!mirror) return;
+        const option = getAdvancedFilterOption(mirror.dataset.recentFilterKey);
+        if (!option) return;
+        setAdvancedFilterDraftOption(option, !option.classList.contains("is-selected"));
+      });
+
+      areaFilterOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+          const nextSelected = !option.classList.contains("is-selected");
+          option.classList.toggle("is-selected", nextSelected);
+          option.setAttribute("aria-pressed", String(nextSelected));
+          updateAreaCategoryMarkers();
+          updateAreaFooterState();
+        });
+      });
+
+      areaCategoryButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          setActiveAreaCategory(button.dataset.areaCategory);
+        });
+      });
+
+      expandToggles.forEach((toggle) => {
+        toggle.addEventListener("click", () => {
+          const target = toggle.dataset.expandToggle;
+          const panelId = toggle.dataset.expandPanel;
+          const headerId = toggle.dataset.expandHeader;
+          const hiddenRows = document.querySelectorAll(`[data-collapsed-row="${target}"]`);
+          const expanded = toggle.getAttribute("aria-expanded") === "true";
+          const panel = panelId ? document.getElementById(panelId) : null;
+          const header = headerId ? document.getElementById(headerId) : null;
+          hiddenRows.forEach((row) => {
+            row.hidden = expanded;
+          });
+          if (panel) {
+            panel.hidden = expanded;
+          }
+          if (header) {
+            header.hidden = expanded;
+          }
+          toggle.setAttribute("aria-expanded", String(!expanded));
+          toggle.classList.toggle("is-expanded", !expanded);
+          toggle.querySelector("span").textContent = expanded ? "Show More" : "Show Less";
+        });
+      });
+
+      clearPriceStar.addEventListener("click", () => {
+        gradeOptions.forEach((option) => {
+          option.classList.remove("is-selected");
+          option.setAttribute("aria-pressed", "false");
+        });
+        setPriceRange(priceRange.min, priceRange.max);
+        updatePriceStarFooterState();
+      });
+
+      applyPriceStar.addEventListener("click", () => {
+        applyPriceStarDraft();
+        setPriceStarSheet(false);
+        refreshHotelList();
+      });
+
+      clearAreaFilter.addEventListener("click", () => {
+        areaFilterOptions.forEach((option) => {
+          option.classList.remove("is-selected");
+          option.setAttribute("aria-pressed", "false");
+        });
+        updateAreaCategoryMarkers();
+        updateAreaFooterState();
+      });
+
+      clearAdvancedFilter.addEventListener("click", () => {
+        advancedFilterOptions.forEach((option) => {
+          option.classList.remove("is-selected");
+          option.setAttribute("aria-pressed", "false");
+        });
+        advancedFilterInteractionOrder = [];
+        renderRecentFilterGroup();
+        updateAdvancedFilterFooterState();
+      });
+
+      applyAreaFilter.addEventListener("click", () => {
+        applyToggleGroupState(areaFilterOptions);
+        updateAreaValueState();
+        setAreaSheet(false);
+        refreshHotelList();
+      });
+
+      applyAdvancedFilter.addEventListener("click", () => {
+        applyToggleGroupState(advancedFilterOptions);
+        commitRecentAdvancedFilters();
+        updateAdvancedFilterValueState();
+        setAdvancedFilterSheet(false);
+        refreshHotelList();
+      });
+
+      setPriceRange(priceRange.min, priceRange.max);
+      applyPriceStarDraft();
+      applyToggleGroupState(areaFilterOptions);
+      applyToggleGroupState(advancedFilterOptions);
+      setActiveAreaCategory("popular");
+      updatePriceStarValueState();
+      updateAreaValueState();
+      updateAreaCategoryMarkers();
+      updateAdvancedFilterValueState();
+      renderQuickFilterRail();
+      updatePriceStarFooterState();
+      updateAreaFooterState();
+      updateAdvancedFilterFooterState();
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !priceStarSheet.hidden) {
+          setPriceStarSheet(false);
+        }
+        if (event.key === "Escape" && !sortSheet.hidden) {
+          setSortSheet(false);
+        }
+        if (event.key === "Escape" && !areaSheet.hidden) {
+          setAreaSheet(false);
+        }
+        if (event.key === "Escape" && !advancedFilterSheet.hidden) {
+          setAdvancedFilterSheet(false);
+        }
+      });
+    </script>
+  </body>
+</html>
